@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Lemma++</value></data>
+  <data name="PenTest" xml:space="preserve"><value>Pen test</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="ShowGrid" xml:space="preserve"><value>Grid</value></data>
+  <data name="ToggleGrid" xml:space="preserve"><value>Show or hide the grid</value></data>
+  <data name="ClearTitle" xml:space="preserve"><value>Clear all strokes</value></data>
+  <data name="TryPen" xml:space="preserve"><value>Test your pen</value></data>
+  <data name="TryDesc" xml:space="preserve"><value>Draw here with a pen or mouse.</value></data>
+  <data name="InputMonitor" xml:space="preserve"><value>Input monitor</value></data>
+  <data name="Device" xml:space="preserve"><value>Input type</value></data>
+  <data name="Buttons" xml:space="preserve"><value>Buttons</value></data>
+  <data name="Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Pressure" xml:space="preserve"><value>Pressure</value></data>
+  <data name="Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Tilt" xml:space="preserve"><value>Tilt</value></data>
+  <data name="X" xml:space="preserve"><value>X</value></data>
+  <data name="Y" xml:space="preserve"><value>Y</value></data>
+  <data name="InkColor" xml:space="preserve"><value>Ink color</value></data>
+  <data name="Violet" xml:space="preserve"><value>Violet</value></data>
+  <data name="White" xml:space="preserve"><value>White</value></data>
+  <data name="Mint" xml:space="preserve"><value>Mint</value></data>
+  <data name="Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Coral" xml:space="preserve"><value>Coral</value></data>
+  <data name="Mouse" xml:space="preserve"><value>Mouse</value></data>
+  <data name="Pen" xml:space="preserve"><value>Pen</value></data>
+  <data name="Touch" xml:space="preserve"><value>Touch</value></data>
+  <data name="Eraser" xml:space="preserve"><value>Eraser</value></data>
+  <data name="Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Middle" xml:space="preserve"><value>Middle</value></data>
+  <data name="Barrel" xml:space="preserve"><value>Barrel</value></data>
+  <data name="Tip" xml:space="preserve"><value>Tip</value></data>
+  <data name="None" xml:space="preserve"><value>None</value></data>
+  <data name="Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="Down" xml:space="preserve"><value>Down</value></data>
+  <data name="Up" xml:space="preserve"><value>Up</value></data>
+  <data name="Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Strokes" xml:space="preserve"><value>Strokes</value></data>
+  <data name="Temporary" xml:space="preserve"><value>Test strokes stay separate from your sketches.</value></data>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Favorites" xml:space="preserve"><value>Favorites</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Canvas" xml:space="preserve"><value>Canvas</value></data>
+  <data name="Blank" xml:space="preserve"><value>Blank paper</value></data>
+  <data name="GridPaper" xml:space="preserve"><value>Grid paper</value></data>
+  <data name="DarkGrid" xml:space="preserve"><value>Dark grid</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No sketches yet</value></data>
+  <data name="EmptyBody" xml:space="preserve"><value>Choose a template above to start drawing.</value></data>
+  <data name="NoStars" xml:space="preserve"><value>No favorites yet</value></data>
+  <data name="NoStarsHint" xml:space="preserve"><value>Select the star on a sketch to keep it here.</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Favorite" xml:space="preserve"><value>Favorite</value></data>
+  <data name="Untitled" xml:space="preserve"><value>Untitled {0}</value></data>
+  <data name="TitleLabel" xml:space="preserve"><value>Sketch name</value></data>
+  <data name="PenOnly" xml:space="preserve"><value>Pen only</value></data>
+  <data name="PenOnlyHint" xml:space="preserve"><value>Ignore mouse strokes on all drawing surfaces.</value></data>
+  <data name="UsePressure" xml:space="preserve"><value>Pen pressure</value></data>
+  <data name="PressureHint" xml:space="preserve"><value>Vary the width of new strokes with pen pressure.</value></data>
+  <data name="SessionNote" xml:space="preserve"><value>Use Ctrl+S to keep an editable .lemma file on this device.</value></data>
+  <data name="Session" xml:space="preserve"><value>This session</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="NewSketch" xml:space="preserve"><value>New canvas</value></data>
+  <data name="PenTestHint" xml:space="preserve"><value>Test your pen and adjust input</value></data>
+  <data name="Slate" xml:space="preserve"><value>Graphite</value></data>
+  <data name="LastOpened" xml:space="preserve"><value>Last opened</value></data>
+  <data name="AlwaysPen" xml:space="preserve"><value>Draw here with a pen. Mouse input is off.</value></data>
+  <data name="Return" xml:space="preserve"><value>Back to menu</value></data>
+  <data name="Dash" xml:space="preserve"><value>—</value></data>
+  <data name="PressureFormat" xml:space="preserve"><value>{0:0}%</value></data>
+  <data name="AngleFormat" xml:space="preserve"><value>{0:0}°</value></data>
+  <data name="VersionFormat" xml:space="preserve"><value>Lemma {0}</value></data>
+  <data name="Width" xml:space="preserve"><value>Width</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Fit" xml:space="preserve"><value>Fit</value></data>
+  <data name="FitTip" xml:space="preserve"><value>Fit all strokes (F)</value></data>
+  <data name="ResetView" xml:space="preserve"><value>Return to the origin at 100% (Ctrl+0)</value></data>
+  <data name="PanHelp" xml:space="preserve"><value>Scroll to zoom  ·  Space + drag to pan</value></data>
+  <data name="Toolset" xml:space="preserve"><value>Drawing tools</value></data>
+  <data name="PenTool" xml:space="preserve"><value>Pen</value></data>
+  <data name="EraseTool" xml:space="preserve"><value>Stroke eraser</value></data>
+  <data name="SelectTool" xml:space="preserve"><value>Lasso • drag around strokes or tap one</value></data>
+  <data name="PanTool" xml:space="preserve"><value>Hand • drag to pan</value></data>
+  <data name="PointTool" xml:space="preserve"><value>Point</value></data>
+  <data name="SegmentTool" xml:space="preserve"><value>Line segment</value></data>
+  <data name="CircleTool" xml:space="preserve"><value>Circle • drag from the center</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
+  <data name="Redo" xml:space="preserve"><value>Redo (Ctrl+Y)</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplicate selection (Ctrl+D)</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete selection (Del)</value></data>
+  <data name="Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="SnapTip" xml:space="preserve"><value>Snap points, segments and circles to the grid or nearby geometry</value></data>
+  <data name="SelectHint" xml:space="preserve"><value>Tap a stroke or draw around a group. Drag to move.</value></data>
+  <data name="CircleHint" xml:space="preserve"><value>Drag from the center to the circumference.</value></data>
+  <data name="SegmentHint" xml:space="preserve"><value>Drag between two endpoints.</value></data>
+  <data name="PointHint" xml:space="preserve"><value>Tap to place a point.</value></data>
+  <data name="EraserHint" xml:space="preserve"><value>Drag over strokes to remove them.</value></data>
+  <data name="HandHint" xml:space="preserve"><value>Drag to pan. Scroll to zoom.</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>New drawing</value></data>
+  <data name="PenSettingsTitle" xml:space="preserve"><value>Pen and workspace</value></data>
+  <data name="PenSettingsHint" xml:space="preserve"><value>Pick the default ink and grid for new canvases.</value></data>
+  <data name="Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="GridSpacing" xml:space="preserve"><value>Grid spacing</value></data>
+  <data name="SnapGrid" xml:space="preserve"><value>Visible grid</value></data>
+  <data name="SnapEndpoints" xml:space="preserve"><value>Geometry points</value></data>
+  <data name="ReverseZoom" xml:space="preserve"><value>Reverse wheel zoom</value></data>
+  <data name="SnapDefaults" xml:space="preserve"><value>Snapping</value></data>
+  <data name="SnapDetail" xml:space="preserve"><value>Applies to geometry only. Nearby points take priority over the grid.</value></data>
+  <data name="DefaultSettings" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="PreferenceNote" xml:space="preserve"><value>Your choices are saved on this device. Test strokes stay in this session.</value></data>
+  <data name="SettingsSaveError" xml:space="preserve"><value>Could not save settings. Check the settings folder permissions.</value></data>
+  <data name="SettingsLoadError" xml:space="preserve"><value>Could not load settings. Using defaults for this session.</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Open file</value></data>
+  <data name="OpenTip" xml:space="preserve"><value>Open a .lemma file (Ctrl+O)</value></data>
+  <data name="SaveFile" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Save as…</value></data>
+  <data name="SaveTip" xml:space="preserve"><value>Save drawing (Ctrl+S)</value></data>
+  <data name="SaveAsTip" xml:space="preserve"><value>Save as… (Ctrl+Shift+S)</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="Modified" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="Recovered" xml:space="preserve"><value>Recovered</value></data>
+  <data name="RecoveryTitle" xml:space="preserve"><value>Recovered drawing · {0:MMM d, HH:mm}</value></data>
+  <data name="LemmaType" xml:space="preserve"><value>Lemma++ drawing</value></data>
+  <data name="CloseHeading" xml:space="preserve"><value>Save changes before closing?</value></data>
+  <data name="CloseOne" xml:space="preserve"><value>One drawing has unsaved changes. Discarding also removes its recovery copy.</value></data>
+  <data name="CloseText" xml:space="preserve"><value>{0} drawings have unsaved changes. Discarding also removes their recovery copies.</value></data>
+  <data name="Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="SaveAll" xml:space="preserve"><value>Save all</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>OK</value></data>
+  <data name="OpenError" xml:space="preserve"><value>Could not open this drawing</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Could not save this drawing</value></data>
+  <data name="FileProblem" xml:space="preserve"><value>Check the file location and permissions. You can try another location with Save as.</value></data>
+  <data name="BrokenFile" xml:space="preserve"><value>This file is incomplete, damaged or exceeds the drawing limits.</value></data>
+  <data name="NewFileFormat" xml:space="preserve"><value>This file was created with a newer version of Lemma++.</value></data>
+  <data name="FileChanged" xml:space="preserve"><value>The original changed or moved. Use Save as to keep your work in a separate file.</value></data>
+  <data name="AlreadyOpen" xml:space="preserve"><value>Another drawing uses this file. Pick a different name.</value></data>
+  <data name="LocalOnly" xml:space="preserve"><value>Choose a local file ending in .lemma.</value></data>
+  <data name="RecoveryFailed" xml:space="preserve"><value>Recovery copy unavailable. Save your changes with Ctrl+S.</value></data>
+  <data name="RecentsFailed" xml:space="preserve"><value>Recent files are unavailable. You can still open and save drawings.</value></data>
+  <data name="Working" xml:space="preserve"><value>Working…</value></data>
+  <data name="SaveCopy" xml:space="preserve"><value>Save as</value></data>
+  <data name="FileHelp" xml:space="preserve"><value>Save drawing</value></data>
+  <data name="SelectHelp" xml:space="preserve"><value>Select all</value></data>
+  <data name="UndoHelp" xml:space="preserve"><value>Undo / redo</value></data>
+  <data name="EmptyRecent" xml:space="preserve"><value>Choose a template above or open a .lemma file.</value></data>
+  <data name="MarkerTool" xml:space="preserve"><value>Highlighter</value></data>
+  <data name="MarkerHint" xml:space="preserve"><value>Highlight with a translucent stroke at 4× pen width.</value></data>
+  <data name="InkSettings" xml:space="preserve"><value>Ink</value></data>
+  <data name="Smooth" xml:space="preserve"><value>Smoothing</value></data>
+  <data name="SmoothDetail" xml:space="preserve"><value>Increase to soften jitter. Zero tracks the tip directly.</value></data>
+  <data name="PressureCurve" xml:space="preserve"><value>Pressure curve</value></data>
+  <data name="CurveDetail" xml:space="preserve"><value>Below 1 makes light strokes wider. Above 1 gives finer strokes.</value></data>
+  <data name="BarrelEraser" xml:space="preserve"><value>Barrel eraser</value></data>
+  <data name="BarrelHelp" xml:space="preserve"><value>Hold the pen side button before touching down to erase in a drawing.</value></data>
+  <data name="Thin" xml:space="preserve"><value>Fine</value></data>
+  <data name="Medium" xml:space="preserve"><value>Regular</value></data>
+  <data name="Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="WidthPresets" xml:space="preserve"><value>Pen presets</value></data>
+  <data name="PartialErase" xml:space="preserve"><value>Partial eraser</value></data>
+  <data name="HeldLines" xml:space="preserve"><value>Hold for a line</value></data>
+  <data name="LineDetail" xml:space="preserve"><value>Erase part of a pen or marker stroke, or hold still for 0.6 s after a straight stroke to turn it into a segment.</value></data>
+  <data name="NewSketchTab" xml:space="preserve"><value>New canvas (Ctrl+N)</value></data>
+  <data name="TabClose" xml:space="preserve"><value>Close tab (Ctrl+W)</value></data>
+  <data name="QuickCommands" xml:space="preserve"><value>Commands</value></data>
+  <data name="CommandTip" xml:space="preserve"><value>Search commands (Ctrl+K)</value></data>
+  <data name="EnterFocus" xml:space="preserve"><value>Focus</value></data>
+  <data name="LeaveFocus" xml:space="preserve"><value>Exit focus</value></data>
+  <data name="FocusTip" xml:space="preserve"><value>Toggle focus mode (F11)</value></data>
+  <data name="ShowPdf" xml:space="preserve"><value>Export PDF</value></data>
+  <data name="PdfTip" xml:space="preserve"><value>Page frames and PDF export (Ctrl+P)</value></data>
+  <data name="CloseTabTitle" xml:space="preserve"><value>Close this sketch?</value></data>
+  <data name="CloseTabText" xml:space="preserve"><value>Save changes to “{0}” before closing this tab?</value></data>
+  <data name="CommandPrompt" xml:space="preserve"><value>Find a command or switch sketches…</value></data>
+  <data name="CommandHint" xml:space="preserve"><value>↑ ↓   Navigate      Enter   Run      Esc   Cancel</value></data>
+  <data name="NoCommand" xml:space="preserve"><value>No matching commands</value></data>
+  <data name="DragBar" xml:space="preserve"><value>Drag to move the toolbar</value></data>
+  <data name="EditMenu" xml:space="preserve"><value>Edit</value></data>
+  <data name="InsertLabel" xml:space="preserve"><value>Insert text</value></data>
+  <data name="ChangeLabel" xml:space="preserve"><value>Edit text</value></data>
+  <data name="InsertImage" xml:space="preserve"><value>Insert image…</value></data>
+  <data name="ClipboardInsert" xml:space="preserve"><value>Paste from system clipboard</value></data>
+  <data name="PasteObjects" xml:space="preserve"><value>Paste objects</value></data>
+  <data name="CopyObjects" xml:space="preserve"><value>Copy</value></data>
+  <data name="CutObjects" xml:space="preserve"><value>Cut</value></data>
+  <data name="RecolorObjects" xml:space="preserve"><value>Apply current color</value></data>
+  <data name="GrowObjects" xml:space="preserve"><value>Enlarge 25%</value></data>
+  <data name="ShrinkObjects" xml:space="preserve"><value>Shrink 20%</value></data>
+  <data name="RotateLeft" xml:space="preserve"><value>Rotate left 15°</value></data>
+  <data name="RotateRight" xml:space="preserve"><value>Rotate right 15°</value></data>
+  <data name="InsertHint" xml:space="preserve"><value>Type a note or equation…</value></data>
+  <data name="LabelSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="InsertHelp" xml:space="preserve"><value>Ctrl+Enter to apply. Drag the selection to position it.</value></data>
+  <data name="ImageError" xml:space="preserve"><value>Choose a PNG, JPEG, BMP, WebP or GIF up to 16 megapixels and 12 MiB before and after conversion. Text can contain up to 4,096 characters.</value></data>
+  <data name="ImportProblem" xml:space="preserve"><value>Couldn’t insert this item</value></data>
+  <data name="ApplyLabel" xml:space="preserve"><value>Apply</value></data>
+  <data name="ToolShortcuts" xml:space="preserve"><value>Tool shortcuts</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>Select a tool and press A–Z. Existing keys swap places. F always fits the drawing.</value></data>
+  <data name="ShortcutReset" xml:space="preserve"><value>Reset keys</value></data>
+  <data name="ReadyButton" xml:space="preserve"><value>Done</value></data>
+  <data name="PressKey" xml:space="preserve"><value>Press a letter</value></data>
+  <data name="MoreColors" xml:space="preserve"><value>Custom ink color</value></data>
+  <data name="FocusExitHint" xml:space="preserve"><value>Exit focus mode (F11)</value></data>
+  <data name="GoToTab" xml:space="preserve"><value>Switch to {0}</value></data>
+  <data name="OpenSketchAction" xml:space="preserve"><value>Open a sketch</value></data>
+  <data name="SelectAllObjects" xml:space="preserve"><value>Select all</value></data>
+  <data name="GridSwitch" xml:space="preserve"><value>Toggle grid</value></data>
+  <data name="SettingsShortcut" xml:space="preserve"><value>Open settings</value></data>
+</root>

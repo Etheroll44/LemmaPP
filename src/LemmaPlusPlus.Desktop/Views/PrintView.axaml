@@ -1,0 +1,172 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:LemmaPlusPlus.Desktop.Controls"
+             x:Class="LemmaPlusPlus.Desktop.Views.PrintView"
+             Background="{StaticResource ChromeBrush}">
+  <UserControl.Styles>
+    <Style Selector="Button.toolbar, ToggleButton.toolbar">
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="10,0" />
+    </Style>
+    <Style Selector="Button.icon">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="FontSize" Value="18" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid x:Name="PrintContent" RowDefinitions="60,*,Auto">
+    <Border BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,0,1">
+      <Grid Margin="14,0" ColumnDefinitions="Auto,*,Auto,*,Auto">
+        <Button x:Name="Back" Classes="toolbar" Content="←  Back" ToolTip.Tip="Return to drawing (Esc)" />
+        <TextBlock x:Name="DocumentTitle" Grid.Column="1" Margin="14,0" Classes="heading"
+                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+          <ToggleButton x:Name="FramesMode" Classes="toolbar" Content="Frames" Width="96" />
+          <ToggleButton x:Name="PreviewMode" Classes="toolbar" Content="Preview" Width="96" />
+        </StackPanel>
+        <Button x:Name="Export" Grid.Column="4" Classes="toolbar" Content="Export PDF…" Width="135"
+                Background="{StaticResource AccentBrush}" Foreground="#201630"
+                BorderThickness="0" FontWeight="SemiBold" ToolTip.Tip="Save PDF (Ctrl+P)" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,260">
+      <Grid RowDefinitions="*,46">
+        <Grid Background="#19191D" ColumnDefinitions="Auto,*">
+          <ListBox x:Name="Thumbnails" Width="110" Padding="6,8" Background="#222228" IsVisible="False"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Page previews">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Padding" Value="5" />
+                <Setter Property="Margin" Value="2,3" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+              </Style>
+              <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                <Setter Property="Background" Value="#504171" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="controls:PrintTile">
+                <StackPanel Spacing="3">
+                  <controls:PageThumbnail Width="78" Height="91" IsHitTestVisible="False" />
+                  <TextBlock Text="{Binding Number}" FontSize="12" HorizontalAlignment="Center" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <controls:PrintStage x:Name="Stage" Grid.Column="1" Focusable="True" ClipToBounds="True"
+                               AutomationProperties.Name="Print frames" />
+        </Grid>
+        <Border Grid.Row="1" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,1,0,0">
+          <Grid Margin="12,0" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="Hint" Classes="caption" Margin="2,0,8,0" />
+            <StackPanel x:Name="ZoomTools" Grid.Column="1" Orientation="Horizontal" Spacing="2">
+              <Button x:Name="ZoomOut" Classes="icon" Content="−" ToolTip.Tip="Zoom out" />
+              <Button x:Name="ZoomIn" Classes="icon" Content="+" ToolTip.Tip="Zoom in" />
+              <Button x:Name="Fit" Classes="toolbar" Content="Fit all" ToolTip.Tip="Fit drawing and frames (F)" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border x:Name="History" Margin="12" Padding="3" Background="{StaticResource ChromeBrush}"
+                HorizontalAlignment="Left" VerticalAlignment="Top" BorderThickness="1" CornerRadius="9"
+                BorderBrush="{StaticResource HairlineBrush}">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="Undo" Classes="icon" ToolTip.Tip="Undo frame edit (Ctrl+Z)">
+              <Path Stroke="{Binding $parent[Button].Foreground}" StrokeThickness="1.7"
+                    StrokeLineCap="Round" StrokeJoin="Round" Width="22" Height="22"
+                    Data="M 9,5 L 4,10 L 9,15 M 4,10 L 14,10 A 5,5 0 0 1 19,15 L 19,17" />
+            </Button>
+            <Button x:Name="Redo" Classes="icon" ToolTip.Tip="Redo frame edit (Ctrl+Y)">
+              <Path Stroke="{Binding $parent[Button].Foreground}" StrokeThickness="1.7"
+                    StrokeLineCap="Round" StrokeJoin="Round" Width="22" Height="22"
+                    Data="M 13,5 L 18,10 L 13,15 M 18,10 L 8,10 A 5,5 0 0 0 3,15 L 3,17" />
+            </Button>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Grid.Column="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource HairlineBrush}"
+              BorderThickness="1,0,0,0">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="18,16,18,18" Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="heading" Text="Pages" VerticalAlignment="Center" />
+              <Border Grid.Column="1" Background="#3A314F" CornerRadius="6" Padding="8,4">
+                <TextBlock x:Name="Count" FontSize="12" Foreground="#D7C8FF" />
+              </Border>
+            </Grid>
+            <Border Background="{StaticResource ChromeBrush}" CornerRadius="7" Padding="3">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button x:Name="Previous" Classes="icon" Content="‹" ToolTip.Tip="Previous page" />
+                <TextBlock x:Name="Current" Grid.Column="1" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" FontWeight="Medium" />
+                <Button x:Name="Next" Grid.Column="2" Classes="icon" Content="›" ToolTip.Tip="Next page" />
+              </Grid>
+            </Border>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7">
+              <ToggleButton x:Name="AddFrame" Classes="toolbar" Content="+  Add frame"
+                            ToolTip.Tip="Drag to add a page, even inside another frame" />
+              <Button x:Name="Remove" Grid.Column="1" Classes="toolbar" Content="Remove"
+                      ToolTip.Tip="Remove frame (Delete)" />
+            </Grid>
+            <Grid x:Name="Order" ColumnDefinitions="*,*" ColumnSpacing="7">
+              <Button x:Name="Earlier" Classes="toolbar" Content="← Earlier" ToolTip.Tip="Move page earlier" />
+              <Button x:Name="Later" Grid.Column="1" Classes="toolbar" Content="Later →" ToolTip.Tip="Move page later" />
+            </Grid>
+            <TextBlock x:Name="Instructions" Classes="caption" />
+            <StackPanel x:Name="PageSelection" Spacing="8">
+              <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,3" />
+              <TextBlock Classes="heading" Text="Export pages" />
+              <ComboBox x:Name="Scope" SelectedIndex="0" AutomationProperties.Name="Export pages">
+                <ComboBoxItem Content="All pages" />
+                <ComboBoxItem Content="Current page" />
+                <ComboBoxItem Content="Custom range" />
+              </ComboBox>
+              <TextBox x:Name="RangeText" MaxLength="512" PlaceholderText="e.g. 1, 3-5, 2" CornerRadius="6"
+                       AutomationProperties.Name="Page numbers and ranges" />
+              <TextBlock x:Name="RangeStatus" Classes="caption" />
+            </StackPanel>
+            <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,5" />
+            <TextBlock Classes="heading" Text="Paper" />
+            <CheckBox x:Name="MatchSheets" Content="Match sheet sizes" />
+            <TextBlock x:Name="FallbackHint" Classes="caption" Text="Use the size below for custom frames." />
+            <Grid ColumnDefinitions="78,*" ColumnSpacing="7">
+              <ComboBox x:Name="Format" SelectedIndex="0" AutomationProperties.Name="Paper size">
+                <ComboBoxItem Content="A4" />
+                <ComboBoxItem Content="A5" />
+                <ComboBoxItem Content="Letter" />
+              </ComboBox>
+              <ComboBox x:Name="Orientation" Grid.Column="1" SelectedIndex="0" AutomationProperties.Name="Orientation">
+                <ComboBoxItem Content="Portrait" />
+                <ComboBoxItem Content="Landscape" />
+              </ComboBox>
+            </Grid>
+            <TextBlock x:Name="Dimensions" Classes="caption" />
+            <StackPanel>
+              <CheckBox x:Name="GridOption" Content="Include grid" />
+              <CheckBox x:Name="KeepPaper" Content="Keep original colors" />
+            </StackPanel>
+            <TextBlock x:Name="ColorNote" Classes="caption" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+    <Border x:Name="Message" Grid.Row="2" IsVisible="False" Background="#3A314F" Padding="16,10">
+      <TextBlock x:Name="Feedback" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,351 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LemmaPlusPlus.Desktop.ViewModels"
+        xmlns:views="using:LemmaPlusPlus.Desktop.Views"
+        xmlns:controls="using:LemmaPlusPlus.Desktop.Controls"
+        xmlns:r="using:LemmaPlusPlus.Desktop.Resources"
+        x:Class="LemmaPlusPlus.Desktop.Views.SettingsView"
+        x:DataType="vm:DrawingViewModel">
+  <UserControl.Resources>
+    <ControlTheme x:Key="InkSwatch" TargetType="ListBoxItem">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Ring" BorderBrush="Transparent" BorderThickness="2"
+                  CornerRadius="20" Padding="4" Background="Transparent">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Ring">
+        <Setter Property="BorderBrush" Value="#767381" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#Ring">
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Border.reading">
+      <Setter Property="Background" Value="{StaticResource ChromeBrush}" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,8" />
+    </Style>
+    <Style Selector="Border.reading TextBlock.muted">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.group">
+      <Setter Property="Background" Value="#33333B" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="60,*" Background="#24242A" KeyboardNavigation.TabNavigation="Cycle">
+    <Grid x:Name="Heading" ColumnDefinitions="*,Auto,Auto" Margin="16,0,10,0" ColumnSpacing="8">
+      <TextBlock Text="{x:Static r:Strings.Settings}" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center" />
+      <Button Grid.Column="1" x:Name="EditKeysButton" Classes="toolbar" Padding="10,0" VerticalAlignment="Center"
+              Content="{x:Static r:Strings.ToolShortcuts}" Click="EditKeys_Click" />
+      <Button Grid.Column="2" x:Name="BackButton" Classes="icon" ToolTip.Tip="Close settings (Esc)" AutomationProperties.Name="Close settings">
+        <Path Data="M5 3 L12 10 L5 17" Stroke="{StaticResource PrimaryBrush}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" />
+      </Button>
+    </Grid>
+    <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="#41414A" Padding="14,4,10,0">
+      <TabControl x:Name="SettingsTabs">
+          <TabItem Header="App" x:Name="AppTab">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="0,6,4,12" Spacing="12">
+                <TextBlock Classes="heading" Text="Workspace" />
+                <Border Classes="group">
+                  <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock VerticalAlignment="Center" Text="New tab" />
+                      <ComboBox Grid.Column="1" Width="140" SelectedIndex="{Binding Preferences.NewTabPaper, Mode=TwoWay}">
+                        <ComboBoxItem Content="Canvas" /><ComboBoxItem Content="Blank paper" />
+                        <ComboBoxItem Content="Grid paper" /><ComboBoxItem Content="Dark grid" />
+                      </ComboBox>
+                    </Grid>
+                    <Border Height="1" Background="#46454D" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Status bar" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                    IsChecked="{Binding Preferences.ShowStatusBar, Mode=TwoWay}" AutomationProperties.Name="Status bar" />
+                    </Grid>
+                    <Border Height="1" Background="#46454D" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Page edges" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                    IsChecked="{Binding Preferences.ShowPageEdges, Mode=TwoWay}" AutomationProperties.Name="Page edges" />
+                    </Grid>
+                    <Border Height="1" Background="#46454D" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Panel on wide screens" VerticalAlignment="Center" />
+                      <ToggleSwitch Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                    IsChecked="{Binding Preferences.ShowInspector, Mode=TwoWay}" AutomationProperties.Name="Panel on wide screens" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                <TextBlock Classes="heading" Text="Tool panel" Margin="0,5,0,0" />
+                <Border Classes="group">
+                  <StackPanel Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                      <TextBlock VerticalAlignment="Center" Text="Width" />
+                      <TextBlock Grid.Column="1" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}"
+                                 Text="{Binding Preferences.InspectorWidth, StringFormat={}{0:0} px}" />
+                      <Button Grid.Column="2" x:Name="ResetPanel" Classes="toolbar" Content="Reset" Padding="10,0" />
+                    </Grid>
+                    <Slider x:Name="PanelWidthSlider" Minimum="224" Maximum="600" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding Preferences.InspectorWidth, Mode=TwoWay}" AutomationProperties.Name="Panel width" />
+                    <TextBlock Classes="muted" TextWrapping="Wrap" FontSize="12" Text="Drag the left edge of the tool panel to resize it. Double-click to reset." />
+                  </StackPanel>
+                </Border>
+                <TextBlock Classes="heading" Text="Recovery" Margin="0,5,0,0" />
+                <Border Classes="group">
+                  <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Save recovery copy every" />
+                      <TextBlock Grid.Column="1" Foreground="{StaticResource AccentBrush}" Text="{Binding Preferences.RecoverySeconds, StringFormat={}{0:0} s}" />
+                    </Grid>
+                    <Slider Minimum="5" Maximum="60" TickFrequency="5" IsSnapToTickEnabled="True" Value="{Binding Preferences.RecoverySeconds, Mode=TwoWay}" />
+                    <TextBlock Classes="muted" FontSize="12" TextWrapping="Wrap" Text="Use Save to update the original file." />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Pen test" x:Name="PenTab">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="0,0,4,0">
+                <Border Background="{StaticResource PadBrush}" ClipToBounds="True" Height="170"
+                        CornerRadius="10" BorderBrush="#4C485B" BorderThickness="1" Margin="0,2,0,0">
+                  <Grid>
+                    <controls:InkPad x:Name="PenPad" ShowGrid="{Binding ShowGrid}" GridSpacing="{Binding GridSpacing}"
+                                    Tool="Pen" Cursor="Cross" Focusable="True" FocusAdorner="{x:Null}" />
+                    <StackPanel x:Name="Hint" IsHitTestVisible="False" VerticalAlignment="Center" IsVisible="{Binding ShowHint}">
+                      <Path HorizontalAlignment="Center" Margin="0,0,0,8" Stroke="{StaticResource AccentBrush}" StrokeThickness="3"
+                            Data="M 40,19 C 28,7 24,3 17,3 C -2,3 -2,35 17,35 C 32,35 48,3 63,3 C 82,3 82,35 63,35 C 56,35 52,31 40,19" />
+                      <TextBlock Text="{x:Static r:Strings.TryPen}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                      <TextBlock Text="{Binding Preferences.HintText}" Classes="muted" FontSize="12" Margin="0,5" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <StackPanel HorizontalAlignment="Center" Margin="0,10,0,6" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <ListBox x:Name="Palette" Background="Transparent" VerticalAlignment="Center" Padding="0"
+                         ItemContainerTheme="{StaticResource InkSwatch}" ItemsSource="{Binding Inks}"
+                         SelectedIndex="{Binding PaletteIndex, Mode=TwoWay}" SelectionMode="Single"
+                         AutomationProperties.Name="{x:Static r:Strings.InkColor}">
+                  <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="4" />
+                    </ItemsPanelTemplate>
+                  </ListBox.ItemsPanel>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:InkChoice">
+                      <Ellipse Width="22" Height="22" Fill="{Binding Brush}" Stroke="#42FFFFFF" StrokeThickness="1"
+                               ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}" />
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <views:InkColorPicker x:Name="ColorPicker" />
+                </StackPanel>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                  <TextBlock VerticalAlignment="Center" Text="Pen width" />
+                  <Slider Grid.Column="1" x:Name="WidthSlider" Minimum="0.5" Maximum="12" TickFrequency="0.5"
+                          IsSnapToTickEnabled="True" Value="{Binding Preferences.Width, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}"
+                             Text="{Binding Preferences.Width, StringFormat={}{0:0.0} px}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                  <ToggleButton x:Name="GridToggle" Classes="toolbar" IsChecked="{Binding ShowGrid, Mode=TwoWay}" Content="Canvas grid" />
+                  <Button Grid.Column="1" x:Name="ClearButton" Classes="toolbar" Click="Clear_Click"
+                          IsEnabled="{Binding HasInk}" Content="{x:Static r:Strings.Clear}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6" Margin="0,4,0,0">
+                  <TextBlock Text="{x:Static r:Strings.UsePressure}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="PressureToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.UsePressure, Mode=TwoWay}" ToolTip.Tip="{x:Static r:Strings.PressureHint}"
+                                AutomationProperties.Name="{x:Static r:Strings.UsePressure}" />
+                  <TextBlock Grid.Row="1" Text="{x:Static r:Strings.PenOnly}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="PenOnlyToggle" Grid.Row="1" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.PenOnly, Mode=TwoWay}" ToolTip.Tip="{x:Static r:Strings.PenOnlyHint}"
+                                AutomationProperties.Name="{x:Static r:Strings.PenOnly}" />
+                </Grid>
+                <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,12" />
+                <StackPanel Orientation="Horizontal" Spacing="9">
+                  <Path Data="M 0,10 H 4 L 7,1 L 11,17 L 14,10 H 19" Stroke="{StaticResource AccentBrush}"
+                        StrokeThickness="1.8" StrokeJoin="Round" StrokeLineCap="Round" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static r:Strings.InputMonitor}" Classes="heading" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="15" Margin="0,16,0,0">
+                  <TextBlock Text="{x:Static r:Strings.Device}" Classes="muted" />
+                  <TextBlock Grid.Column="1" Text="{Binding Device}" HorizontalAlignment="Right" />
+                  <TextBlock Grid.Row="1" Text="{x:Static r:Strings.Contact}" Classes="muted" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Contact}" HorizontalAlignment="Right" />
+                  <TextBlock Grid.Row="2" Text="{x:Static r:Strings.Buttons}" Classes="muted" />
+                  <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Buttons}" HorizontalAlignment="Right" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,9">
+                  <TextBlock Text="{x:Static r:Strings.Pressure}" Classes="muted" />
+                  <TextBlock Grid.Column="1" Text="{Binding PressureText}" />
+                </Grid>
+                <ProgressBar Value="{Binding Pressure}" Foreground="{StaticResource AccentBrush}" Height="6"
+                             Background="#46454F" CornerRadius="3" AutomationProperties.Name="{x:Static r:Strings.Pressure}" />
+                <TextBlock Text="{x:Static r:Strings.Position}" Classes="muted" Margin="0,18,0,9" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                  <Border Classes="reading">
+                    <Grid>
+                      <TextBlock Text="{x:Static r:Strings.X}" Classes="muted" />
+                      <TextBlock Text="{Binding X}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </Border>
+                  <Border Grid.Column="1" Classes="reading">
+                    <Grid>
+                      <TextBlock Text="{x:Static r:Strings.Y}" Classes="muted" />
+                      <TextBlock Text="{Binding Y}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </Border>
+                </Grid>
+                <TextBlock Text="{x:Static r:Strings.Tilt}" Classes="muted" Margin="0,20,0,10" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                  <Border Classes="reading">
+                    <Grid>
+                      <TextBlock Text="{x:Static r:Strings.X}" Classes="muted" />
+                      <TextBlock Text="{Binding TiltX}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </Border>
+                  <Border Grid.Column="1" Classes="reading">
+                    <Grid>
+                      <TextBlock Text="{x:Static r:Strings.Y}" Classes="muted" />
+                      <TextBlock Text="{Binding TiltY}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </Border>
+                </Grid>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem x:Name="InkTab" Header="{x:Static r:Strings.InkSettings}">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="0,6,6,0">
+                <TextBlock Text="{x:Static r:Strings.WidthPresets}" Classes="heading" />
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,10,0,0">
+                  <Button Classes="toolbar" Padding="10,0" Tag="1.5" Click="Width_Click" Content="{x:Static r:Strings.Thin}" />
+                  <Button Classes="toolbar" Padding="10,0" Tag="3.5" Click="Width_Click" Content="{x:Static r:Strings.Medium}" />
+                  <Button Classes="toolbar" Padding="10,0" Tag="7" Click="Width_Click" Content="{x:Static r:Strings.Bold}" />
+                </StackPanel>
+                <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,16" />
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{x:Static r:Strings.Smooth}" Classes="heading" />
+                  <TextBlock Grid.Column="1" Text="{Binding Preferences.Smoothing, StringFormat={}{0:0%}}"
+                             Foreground="{StaticResource AccentBrush}" />
+                </Grid>
+                <Slider x:Name="SmoothingSlider" Minimum="0" Maximum="0.85" TickFrequency="0.05"
+                        IsSnapToTickEnabled="True" Value="{Binding Preferences.Smoothing, Mode=TwoWay}"
+                        AutomationProperties.Name="{x:Static r:Strings.Smooth}" />
+                <TextBlock Text="{x:Static r:Strings.SmoothDetail}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,0">
+                  <TextBlock Text="{x:Static r:Strings.PressureCurve}" Classes="heading" />
+                  <TextBlock Grid.Column="1" Text="{Binding Preferences.PressureCurve, StringFormat={}{0:0.0}}"
+                             Foreground="{StaticResource AccentBrush}" />
+                </Grid>
+                <Slider x:Name="CurveSlider" Minimum="0.5" Maximum="2" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                        IsEnabled="{Binding Preferences.UsePressure}" Value="{Binding Preferences.PressureCurve, Mode=TwoWay}"
+                        AutomationProperties.Name="{x:Static r:Strings.PressureCurve}" />
+                <TextBlock Text="{x:Static r:Strings.CurveDetail}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,16" />
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Eraser diameter" />
+                  <TextBlock Grid.Column="1" Foreground="{StaticResource AccentBrush}" Text="{Binding Preferences.EraserDiameter, StringFormat={}{0:0} px}" />
+                </Grid>
+                <Slider Minimum="2" Maximum="96" TickFrequency="1" IsSnapToTickEnabled="True"
+                        Value="{Binding Preferences.EraserDiameter, Mode=TwoWay}" AutomationProperties.Name="Eraser diameter" />
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{x:Static r:Strings.BarrelEraser}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="BarrelToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.BarrelEraser, Mode=TwoWay}"
+                                AutomationProperties.Name="{x:Static r:Strings.BarrelEraser}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                  <TextBlock Text="{x:Static r:Strings.PartialErase}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="PartialToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.PartialErase, Mode=TwoWay}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{x:Static r:Strings.HeldLines}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="HoldToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.StraightenOnHold, Mode=TwoWay}" />
+                </Grid>
+                <TextBlock Text="{x:Static r:Strings.LineDetail}" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="0,6" />
+                <TextBlock Text="{x:Static r:Strings.BarrelHelp}" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="0,6" />
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem x:Name="WorkspaceTab" Header="Canvas">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="0,8,6,0">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{x:Static r:Strings.GridSpacing}" Classes="heading" />
+                  <TextBlock Grid.Column="1" Text="{Binding Preferences.GridSpacing, StringFormat={}{0:0} px}"
+                             Foreground="{StaticResource AccentBrush}" />
+                </Grid>
+                <Slider x:Name="SpacingSlider" Minimum="12" Maximum="60" TickFrequency="4" IsSnapToTickEnabled="True"
+                        Value="{Binding Preferences.GridSpacing, Mode=TwoWay}"
+                        AutomationProperties.Name="{x:Static r:Strings.GridSpacing}" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                  <TextBlock Text="{x:Static r:Strings.ReverseZoom}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="ReverseZoomToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.ReverseZoom, Mode=TwoWay}"
+                                AutomationProperties.Name="{x:Static r:Strings.ReverseZoom}" />
+                </Grid>
+                <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,12" />
+                <TextBlock Text="{x:Static r:Strings.SnapDefaults}" Classes="heading" Margin="0,0,0,4" />
+                <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                  <TextBlock Text="{x:Static r:Strings.Snap}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="SnapEnabledToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.Snap, Mode=TwoWay}"
+                                AutomationProperties.Name="{x:Static r:Strings.Snap}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                  <TextBlock Text="{x:Static r:Strings.SnapGrid}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="SnapGridToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.SnapGrid, Mode=TwoWay}"
+                                AutomationProperties.Name="{x:Static r:Strings.SnapGrid}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                  <TextBlock Text="{x:Static r:Strings.SnapEndpoints}" VerticalAlignment="Center" />
+                  <ToggleSwitch x:Name="SnapEndpointsToggle" Grid.Column="1" OnContent="" OffContent="" MinWidth="0"
+                                IsChecked="{Binding Preferences.SnapEndpoints, Mode=TwoWay}"
+                                AutomationProperties.Name="{x:Static r:Strings.SnapEndpoints}" />
+                </Grid>
+                <TextBlock Text="{x:Static r:Strings.SnapDetail}" Classes="muted" FontSize="12"
+                           TextWrapping="Wrap" Margin="0,6,0,0" />
+                <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,16" />
+                <Button Classes="toolbar" Click="Defaults_Click" x:Name="DefaultsButton"
+                        Content="{x:Static r:Strings.DefaultSettings}" />
+                <TextBlock Text="{x:Static r:Strings.PreferenceNote}" Classes="muted" FontSize="12"
+                           TextWrapping="Wrap" Margin="0,12,0,0" />
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+      </TabControl>
+    </Border>
+    <Border x:Name="KeysOverlay" Grid.RowSpan="2" IsVisible="False" Background="#A00C0C12">
+      <Border MaxWidth="440" Margin="8" Padding="14" CornerRadius="14" Background="{StaticResource PanelBrush}"
+              BorderThickness="1" BorderBrush="#514962" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+        <StackPanel Spacing="9">
+          <TextBlock Text="{x:Static r:Strings.ToolShortcuts}" FontWeight="SemiBold" FontSize="18" />
+          <TextBlock Text="{x:Static r:Strings.ShortcutHint}" TextWrapping="Wrap" Classes="muted" FontSize="13" />
+          <StackPanel x:Name="KeyRows" Spacing="2" />
+          <Grid ColumnDefinitions="*,Auto">
+            <Button Classes="toolbar" Click="ResetKeys_Click" Content="{x:Static r:Strings.ShortcutReset}" />
+            <Button Grid.Column="1" Classes="toolbar" Click="DismissOverlay_Click" Content="{x:Static r:Strings.ReadyButton}" Background="#514074" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

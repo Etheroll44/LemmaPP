@@ -1,0 +1,140 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="using:LemmaPlusPlus.Desktop.Views"
+             x:Class="LemmaPlusPlus.Desktop.Views.NotesView">
+  <UserControl.Styles>
+    <Style Selector="Button.icon">
+      <Setter Property="Width" Value="32" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Path.glyph">
+      <Setter Property="Stroke" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="StrokeThickness" Value="1.6" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="Width" Value="20" />
+      <Setter Property="Height" Value="20" />
+    </Style>
+    <Style Selector="Button.tab">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Height" Value="30" />
+    </Style>
+    <Style Selector="Button.tab.active">
+      <Setter Property="Foreground" Value="#E2D9FF" />
+      <Setter Property="Background" Value="#493A69" />
+    </Style>
+    <Style Selector="TextBox.write">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="CaretBrush" Value="#C0A5FF" />
+    </Style>
+    <Style Selector="TextBox.write:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.card">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="#323239" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="12,11" />
+    </Style>
+  </UserControl.Styles>
+  <Border Background="#25252B" BorderBrush="#52505C" BorderThickness="1" CornerRadius="14"
+          BoxShadow="0 8 24 0 #70000000" KeyboardNavigation.TabNavigation="Cycle">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="14,11,14,9" RowSpacing="9">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="5">
+        <Button Classes="icon" x:Name="ToList" ToolTip.Tip="All notes" AutomationProperties.Name="Back to notes">
+          <Path Classes="glyph" Data="M11 4 L5 10 L11 16 M5 10 H18" />
+        </Button>
+        <TextBlock Grid.Column="1" x:Name="Heading" Text="Notes" VerticalAlignment="Center"
+                   FontSize="18" FontWeight="SemiBold" Margin="3,0" TextTrimming="CharacterEllipsis" />
+        <Button Grid.Column="2" x:Name="Trash" Classes="icon" ToolTip.Tip="Trash" AutomationProperties.Name="Trash">
+          <Path Classes="glyph" Data="M3 5 H17 M7 5 V2 H13 V5 M5 5 L6 18 H14 L15 5 M8 8 V14 M12 8 V14" />
+        </Button>
+        <Button Grid.Column="3" x:Name="NewNote" Classes="toolbar" Background="#584483" Padding="11,0" Height="32"
+                ToolTip.Tip="New note (Ctrl+N)" Content="+  New" />
+        <Button Grid.Column="4" x:Name="CloseNotes" Classes="icon" ToolTip.Tip="Close (Esc)" AutomationProperties.Name="Close notes">
+          <Path Classes="glyph" Data="M5 5 L15 15 M5 15 L15 5" />
+        </Button>
+      </Grid>
+      <Border Grid.Row="1" x:Name="Scopes" Padding="3" CornerRadius="9" Background="#1B1B20">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="3">
+          <Button Classes="tab" x:Name="Personal" Content="My notes" />
+          <Button Classes="tab" x:Name="SketchNote" Grid.Column="1" Content="This drawing" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="9" x:Name="Library">
+        <TextBox x:Name="Search" PlaceholderText="Search notes" CornerRadius="8" MaxLength="120" />
+        <ScrollViewer Grid.Row="1" x:Name="CardsScroll" HorizontalScrollBarVisibility="Disabled">
+          <ItemsControl x:Name="Cards">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="views:NoteCard">
+                <Button Classes="card" Click="Card_Click">
+                  <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+                    <Border Background="{Binding Tint}" CornerRadius="2" Width="4" Grid.RowSpan="2" />
+                    <TextBlock Grid.Column="1" Text="{Binding Heading}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="2" Text="{Binding When}" FontSize="11" Classes="muted" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Preview}" Classes="muted" FontSize="13" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <TextBlock x:Name="Empty" Grid.Row="1" Classes="muted" VerticalAlignment="Center" HorizontalAlignment="Center" TextWrapping="Wrap" />
+      </Grid>
+
+      <Border x:Name="Editor" Grid.Row="2" CornerRadius="9" Padding="6,5" Background="#1E1E24">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBox x:Name="NoteTitle" Classes="write" MaxLength="120" FontSize="18" FontWeight="SemiBold"
+                   PlaceholderText="Title" AutomationProperties.Name="Note title" />
+          <TextBox x:Name="NotesInput" Grid.Row="1" Classes="write" MaxLength="65536" FontSize="15"
+                   AcceptsReturn="True" TextWrapping="Wrap" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                   PlaceholderText="Write a note…" AutomationProperties.Name="Note text" VerticalContentAlignment="Top" />
+          <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="2" Margin="2,6,2,1" x:Name="Tools">
+            <Button x:Name="Checklist" Classes="icon" ToolTip.Tip="Add or check a task (Ctrl+Enter)" AutomationProperties.Name="Toggle task">
+              <Path Classes="glyph" Data="M3 3 H17 V17 H3 Z M6 10 L9 13 L14 7" />
+            </Button>
+            <Button x:Name="Bullet" Grid.Column="1" Classes="icon" ToolTip.Tip="Bulleted list" AutomationProperties.Name="Bullet">
+              <Path Classes="glyph" Data="M3 5 H4 M8 5 H17 M3 10 H4 M8 10 H17 M3 15 H4 M8 15 H17" />
+            </Button>
+            <Button x:Name="Color" Grid.Column="2" Classes="icon" ToolTip.Tip="Change note colour" AutomationProperties.Name="Note colour">
+              <Ellipse x:Name="Dot" Width="15" Height="15" Stroke="#80FFFFFF" StrokeThickness="1" />
+            </Button>
+            <Button x:Name="Pin" Grid.Column="4" Classes="icon" ToolTip.Tip="Pin note" AutomationProperties.Name="Pin note">
+              <Path x:Name="PinMark" Classes="glyph" Data="M6 3 H14 L13 9 L16 12 V13 H4 V12 L7 9 Z M10 13 V18" />
+            </Button>
+            <Button x:Name="Remove" Grid.Column="5" Classes="icon" ToolTip.Tip="Move to trash" AutomationProperties.Name="Move to trash">
+              <Path Classes="glyph" Data="M3 5 H17 M7 5 V2 H13 V5 M5 5 L6 18 H14 L15 5 M8 8 V14 M12 8 V14" />
+            </Button>
+          </Grid>
+          <Grid Grid.Row="2" x:Name="TrashTools" ColumnDefinitions="*,Auto" Margin="4" ColumnSpacing="8">
+            <Button x:Name="Restore" Classes="toolbar" Content="Restore" />
+            <Button x:Name="Purge" Grid.Column="1" Classes="toolbar" Foreground="#FFA59F" Content="Delete forever" />
+          </Grid>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="3" x:Name="Failure" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5" IsVisible="False">
+        <TextBlock x:Name="Warning" TextWrapping="Wrap" Foreground="#FFC5A8" FontSize="12" VerticalAlignment="Center" />
+        <Button x:Name="SaveCopy" Grid.Column="1" Content="Save copy" Classes="toolbar" Padding="8,0" />
+        <Button x:Name="Discard" Grid.Column="2" Content="Discard" Classes="toolbar" Padding="8,0" />
+      </Grid>
+      <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="3,0" ColumnSpacing="6">
+        <TextBlock x:Name="Status" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="Count" Grid.Column="1" Classes="muted" FontSize="12" />
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

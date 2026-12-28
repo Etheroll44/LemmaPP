@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LemmaPlusPlus.Core/LemmaPlusPlus.Core.csproj" />
+    <Project Path="src/LemmaPlusPlus.Rendering/LemmaPlusPlus.Rendering.csproj" />
+    <Project Path="src/LemmaPlusPlus.Desktop/LemmaPlusPlus.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LemmaPlusPlus.Core.Tests/LemmaPlusPlus.Core.Tests.csproj" />
+    <Project Path="tests/LemmaPlusPlus.Rendering.Tests/LemmaPlusPlus.Rendering.Tests.csproj" />
+    <Project Path="tests/LemmaPlusPlus.Desktop.Tests/LemmaPlusPlus.Desktop.Tests.csproj" />
+  </Folder>
+</Solution>

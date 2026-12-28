@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/LemmaPlusPlus.Core/LemmaPlusPlus.Core.csproj" />
+  </ItemGroup>
+</Project>

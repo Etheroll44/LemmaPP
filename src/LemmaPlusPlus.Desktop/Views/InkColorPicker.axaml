@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LemmaPlusPlus.Desktop.ViewModels"
+             x:Class="LemmaPlusPlus.Desktop.Views.InkColorPicker"
+             x:DataType="vm:DrawingViewModel" Width="36" Height="36">
+  <UserControl.Styles>
+    <Style Selector="TextBox">
+      <Setter Property="Height" Value="30" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Background" Value="{StaticResource ChromeBrush}" />
+    </Style>
+    <Style Selector="Slider">
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="255" />
+      <Setter Property="TickFrequency" Value="1" />
+      <Setter Property="IsSnapToTickEnabled" Value="True" />
+      <Setter Property="SmallChange" Value="1" />
+      <Setter Property="LargeChange" Value="10" />
+      <Setter Property="Margin" Value="0,-8,0,8" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="34" />
+    </Style>
+    <Style Selector="TextBlock.channel">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <Button x:Name="Trigger" Classes="icon" Width="36" Height="36"
+            AutomationProperties.Name="Custom ink color">
+      <Grid Width="36" Height="36">
+        <Ellipse Width="34" Height="34" Stroke="{StaticResource PrimaryBrush}"
+                 StrokeThickness="2" IsVisible="{Binding HasCustomColor}" />
+        <Ellipse Width="26" Height="26">
+          <Ellipse.Fill>
+            <ConicGradientBrush>
+              <GradientStop Offset="0" Color="#FF6997" />
+              <GradientStop Offset="0.17" Color="#FFB573" />
+              <GradientStop Offset="0.33" Color="#F9F37B" />
+              <GradientStop Offset="0.5" Color="#55E5BA" />
+              <GradientStop Offset="0.67" Color="#60B7FF" />
+              <GradientStop Offset="0.83" Color="#AF84FF" />
+              <GradientStop Offset="1" Color="#FF6997" />
+            </ConicGradientBrush>
+          </Ellipse.Fill>
+        </Ellipse>
+        <Ellipse Width="20" Height="20" Fill="{Binding CustomBrush}" />
+        <Path Data="M 5,0 V 10 M 0,5 H 10" HorizontalAlignment="Center" VerticalAlignment="Center"
+              Stroke="{StaticResource PrimaryBrush}" StrokeThickness="1.7" StrokeLineCap="Round"
+              IsVisible="{Binding !HasCustomColor}" />
+      </Grid>
+    </Button>
+    <Popup x:Name="PickerPopup" PlacementTarget="{Binding #Trigger}" Placement="Bottom"
+           VerticalOffset="5" IsLightDismissEnabled="True" ShouldUseOverlayLayer="True">
+      <Border x:Name="PickerRoot" Width="320" Padding="16" CornerRadius="12"
+              BorderThickness="1" BorderBrush="#52505D" Background="{StaticResource PanelBrush}"
+              KeyboardNavigation.TabNavigation="Cycle">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="Auto,*,Auto,100" ColumnSpacing="10">
+            <Border Width="56" Height="28" CornerRadius="6" ClipToBounds="True"
+                    BorderBrush="#706D7E" BorderThickness="1" ToolTip.Tip="Current / new color">
+              <Grid ColumnDefinitions="*,*">
+                <Border x:Name="OldInk" />
+                <Border x:Name="NewInk" Grid.Column="1" />
+              </Grid>
+            </Border>
+            <TextBlock Grid.Column="1" Text="Ink color" Classes="heading" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Text="HEX" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+            <TextBox x:Name="HexBox" Grid.Column="3" AutomationProperties.Name="Hex color" MaxLength="9" />
+          </Grid>
+          <Grid ColumnDefinitions="*,22" ColumnSpacing="14" Height="108">
+            <Grid x:Name="Tone" Focusable="True" Cursor="Cross" AutomationProperties.Name="Saturation and brightness">
+              <Border x:Name="ToneBase" CornerRadius="6" ClipToBounds="True">
+                <Border>
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                      <GradientStop Offset="0" Color="White" />
+                      <GradientStop Offset="1" Color="#00FFFFFF" />
+                    </LinearGradientBrush>
+                  </Border.Background>
+                  <Border>
+                    <Border.Background>
+                      <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                        <GradientStop Offset="0" Color="#00000000" />
+                        <GradientStop Offset="1" Color="Black" />
+                      </LinearGradientBrush>
+                    </Border.Background>
+                  </Border>
+                </Border>
+              </Border>
+              <Canvas IsHitTestVisible="False">
+                <Border x:Name="ToneThumb" Width="16" Height="16" BorderBrush="#80000000" BorderThickness="1" CornerRadius="9">
+                  <Ellipse Stroke="White" StrokeThickness="2" />
+                </Border>
+              </Canvas>
+            </Grid>
+            <Grid x:Name="HueStrip" Grid.Column="1" Focusable="True" Cursor="Cross" AutomationProperties.Name="Hue">
+              <Border CornerRadius="6">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+                    <GradientStop Offset="0" Color="Red" />
+                    <GradientStop Offset="0.166667" Color="Yellow" />
+                    <GradientStop Offset="0.333333" Color="Lime" />
+                    <GradientStop Offset="0.5" Color="Cyan" />
+                    <GradientStop Offset="0.666667" Color="Blue" />
+                    <GradientStop Offset="0.833333" Color="Magenta" />
+                    <GradientStop Offset="1" Color="Red" />
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <Canvas IsHitTestVisible="False">
+                <Border x:Name="HueThumb" Width="28" Height="10" Canvas.Left="-3" CornerRadius="4"
+                        BorderThickness="2" BorderBrush="White" BoxShadow="0 1 4 #88000000" />
+              </Canvas>
+            </Grid>
+          </Grid>
+          <Grid RowDefinitions="34,34,34" ColumnDefinitions="14,*,52" ColumnSpacing="8">
+            <TextBlock Classes="channel" Text="R" Foreground="#FF928F" />
+            <Slider x:Name="Red" Grid.Column="1" AutomationProperties.Name="Red" />
+            <TextBox x:Name="RedBox" Grid.Column="2" MaxLength="4" AutomationProperties.Name="Red (0–255)" />
+            <TextBlock Classes="channel" Grid.Row="1" Text="G" Foreground="#79DFAB" />
+            <Slider x:Name="Green" Grid.Row="1" Grid.Column="1" AutomationProperties.Name="Green" />
+            <TextBox x:Name="GreenBox" Grid.Row="1" Grid.Column="2" MaxLength="4" AutomationProperties.Name="Green (0–255)" />
+            <TextBlock Classes="channel" Grid.Row="2" Text="B" Foreground="#81BBFF" />
+            <Slider x:Name="Blue" Grid.Row="2" Grid.Column="1" AutomationProperties.Name="Blue" />
+            <TextBox x:Name="BlueBox" Grid.Row="2" Grid.Column="2" MaxLength="4" AutomationProperties.Name="Blue (0–255)" />
+          </Grid>
+          <StackPanel x:Name="Recents" Spacing="7">
+            <TextBlock Text="Recent colors" Classes="muted" FontSize="12" />
+            <StackPanel x:Name="Swatches" Orientation="Horizontal" Spacing="6" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock x:Name="Validation" FontSize="12" Foreground="#FFACA5" VerticalAlignment="Center" />
+            <Button x:Name="Cancel" Grid.Column="1" Classes="toolbar" Content="Cancel" />
+            <Button x:Name="Apply" Grid.Column="2" Classes="toolbar" Content="Apply"
+                    Background="{StaticResource AccentBrush}" Foreground="#1F1736" FontWeight="SemiBold" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>

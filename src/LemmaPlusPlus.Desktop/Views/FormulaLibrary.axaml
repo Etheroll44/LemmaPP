@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:math="using:LemmaPlusPlus.Desktop.Formulas"
+             xmlns:controls="using:LemmaPlusPlus.Desktop.Controls"
+             x:Class="LemmaPlusPlus.Desktop.Views.FormulaLibrary">
+  <UserControl.Styles>
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="11,8" />
+      <Setter Property="Margin" Value="0,1,6,1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#443663" />
+    </Style>
+    <Style Selector="Button.tab">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.tab.active">
+      <Setter Property="Background" Value="#4A3A6B" />
+      <Setter Property="Foreground" Value="#EBE5FF" />
+    </Style>
+  </UserControl.Styles>
+  <Border Background="#25252B" BorderBrush="#524962" BorderThickness="1" CornerRadius="16" BoxShadow="0 12 30 0 #70000000"
+          KeyboardNavigation.TabNavigation="Cycle">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20,14,20,16" RowSpacing="13">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+        <Border Background="#443760" Width="34" Height="34" CornerRadius="9">
+          <TextBlock Text="∑" FontSize="20" Foreground="#CBB8FF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <TextBlock Grid.Column="1" Text="Formula library" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="2" Spacing="3" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="All" Classes="tab" Content="All" />
+          <Button x:Name="Favorites" Classes="tab" Content="Favorites" />
+          <Button x:Name="Recent" Classes="tab" Content="Recent" />
+        </StackPanel>
+        <Button Grid.Column="3" x:Name="Cancel" Classes="icon" Content="×" FontSize="21" ToolTip.Tip="Close (Esc)" AutomationProperties.Name="Close library" />
+      </Grid>
+      <Grid Grid.Row="1" ColumnDefinitions="*,217" ColumnSpacing="12">
+        <TextBox x:Name="Search" PlaceholderText="Search by name, symbol or Russian keyword" MaxLength="120" CornerRadius="8" />
+        <ComboBox Grid.Column="1" x:Name="Category" HorizontalAlignment="Stretch" AutomationProperties.Name="Category" />
+      </Grid>
+      <Grid Grid.Row="2" ColumnDefinitions="35*,65*" ColumnSpacing="12">
+        <ListBox x:Name="Results" Background="Transparent" Padding="0" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="math:FormulaEntry">
+              <StackPanel Spacing="3">
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="Medium" />
+                <TextBlock Classes="muted" Text="{Binding Category}" FontSize="12" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Border x:Name="Detail" Grid.Column="1" CornerRadius="12" Padding="16,10,16,14" Background="#1B1B21">
+          <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="NameText" FontSize="17" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              <Button Grid.Column="1" Classes="icon" x:Name="Star" AutomationProperties.Name="Toggle favorite">
+                <Path Classes="star" x:Name="StarShape" Data="{StaticResource StarShape}" Width="22" Height="22" />
+              </Button>
+            </Grid>
+            <Border Grid.Row="1" Background="#272630" CornerRadius="9" ClipToBounds="True">
+              <controls:LabelPreview x:Name="Sample" IsHitTestVisible="False" />
+            </Border>
+            <StackPanel Grid.Row="2" Spacing="7">
+              <TextBlock x:Name="Conditions" TextWrapping="Wrap" FontSize="13" />
+              <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="0,2" />
+              <TextBlock Text="LaTeX" FontWeight="Medium" FontSize="12" Foreground="{StaticResource AccentBrush}" />
+              <SelectableTextBlock x:Name="Source" TextWrapping="Wrap" Classes="muted" FontSize="13" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <StackPanel Grid.ColumnSpan="2" Spacing="12" x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+          <TextBlock x:Name="EmptyTitle" Text="No matching formulas" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          <TextBlock x:Name="EmptyHint" Classes="muted" HorizontalAlignment="Center" />
+          <Button x:Name="Reset" Content="Show all formulas" Classes="toolbar" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="9">
+        <TextBlock x:Name="Counter" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+        <Button x:Name="EditFirst" Grid.Column="1" Classes="toolbar" Content="Edit first" />
+        <Button x:Name="Insert" Grid.Column="2" Classes="toolbar" Content="Insert" Background="#614995" Padding="23,0" ToolTip.Tip="Insert (Enter)" />
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

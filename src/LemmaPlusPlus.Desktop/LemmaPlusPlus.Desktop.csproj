@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>../../assets/branding/lemma-plus-plus-prism.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LemmaPlusPlus.Desktop.Tests" />
+    <ProjectReference Include="../LemmaPlusPlus.Core/LemmaPlusPlus.Core.csproj" />
+    <ProjectReference Include="../LemmaPlusPlus.Rendering/LemmaPlusPlus.Rendering.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <Watch Include="@(AvaloniaXaml)" />
+    <!-- Hot Reload reads a design-time build that skips the normal ResX generation step. -->
+    <Compile Include="$(IntermediateOutputPath)Strings.g.cs"
+             Condition="'$(DesignTimeBuild)' == 'true' and Exists('$(IntermediateOutputPath)Strings.g.cs')" />
+    <AvaloniaResource Include="../../assets/branding/lemma-plus-plus-prism.png" Link="Assets/Prism.png" />
+    <EmbeddedResource Update="Resources/Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>LemmaPlusPlus.Desktop.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,428 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LemmaPlusPlus.Desktop.ViewModels"
+        xmlns:views="using:LemmaPlusPlus.Desktop.Views"
+        xmlns:controls="using:LemmaPlusPlus.Desktop.Controls"
+        xmlns:r="using:LemmaPlusPlus.Desktop.Resources"
+        x:Class="LemmaPlusPlus.Desktop.Views.DrawingView"
+        x:DataType="vm:DrawingViewModel">
+  <UserControl.Resources>
+    <ControlTheme x:Key="ToolButton" TargetType="ListBoxItem">
+      <Setter Property="Width" Value="37" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="1,0" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="ToolFrame" Background="Transparent" CornerRadius="7">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#ToolFrame">
+        <Setter Property="Background" Value="#393940" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#ToolFrame">
+        <Setter Property="Background" Value="#514074" />
+      </Style>
+      <Style Selector="^:selected">
+        <Setter Property="Foreground" Value="#E2D9FF" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="InkSwatch" TargetType="ListBoxItem">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Ring" BorderBrush="Transparent" BorderThickness="2"
+                  CornerRadius="20" Padding="4" Background="Transparent">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Ring">
+        <Setter Property="BorderBrush" Value="#767381" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#Ring">
+        <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Button.icon:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+    <Style Selector="Path.strokeIcon">
+      <Setter Property="Stroke" Value="{Binding $parent[ContentControl].Foreground}" />
+      <Setter Property="StrokeThickness" Value="1.7" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Grid x:Name="HeaderRow" Height="54" ColumnDefinitions="*,Auto,*" Margin="12,0">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,0,14,0">
+        <Button x:Name="BackButton" Classes="icon" Click="Back_Click" ToolTip.Tip="{x:Static r:Strings.Return}"
+                AutomationProperties.Name="{x:Static r:Strings.Back}">
+          <Path Stroke="{StaticResource PrimaryBrush}" StrokeLineCap="Round" StrokeJoin="Round"
+                StrokeThickness="1.8" Data="M 19,11 H 2 M 10,3 L 2,11 L 10,19" />
+        </Button>
+        <Border Grid.Column="1" Width="1" Height="22" Background="{StaticResource HairlineBrush}" Margin="12,0,14,0" />
+        <TextBox x:Name="SketchTitle" Grid.Column="2" Text="{Binding Title, Mode=TwoWay}"
+                 MaxLength="48" FontSize="16" FontWeight="Medium" VerticalAlignment="Center"
+                 Background="Transparent" BorderBrush="Transparent" Padding="5,6"
+                 AutomationProperties.Name="{x:Static r:Strings.TitleLabel}" />
+        <ToggleButton x:Name="FavoriteToggle" Grid.Column="3" Classes="icon"
+                      IsChecked="{Binding IsFavorite, Mode=TwoWay}" ToolTip.Tip="{x:Static r:Strings.Favorite}"
+                      AutomationProperties.Name="{x:Static r:Strings.Favorite}">
+          <Path Classes="star" Classes.filled="{Binding IsFavorite}" Data="{StaticResource StarShape}" />
+        </ToggleButton>
+      </Grid>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+      <ListBox x:Name="Palette" Background="Transparent" VerticalAlignment="Center" Padding="0"
+               ItemContainerTheme="{StaticResource InkSwatch}" ItemsSource="{Binding Inks}"
+               SelectedIndex="{Binding PaletteIndex, Mode=TwoWay}" SelectionMode="Single"
+               AutomationProperties.Name="{x:Static r:Strings.InkColor}">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="4" />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:InkChoice">
+            <Ellipse Width="26" Height="26" Fill="{Binding Brush}" Stroke="#42FFFFFF" StrokeThickness="1"
+                     ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <views:InkColorPicker x:Name="ColorPicker" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="1">
+          <Button x:Name="SaveButton" Classes="toolbar" Click="Save_Click" VerticalAlignment="Center"
+                  Padding="10,0" ToolTip.Tip="{x:Static r:Strings.SaveTip}" Background="#514074"
+                  Content="{x:Static r:Strings.SaveFile}" />
+          <Button x:Name="SaveAsButton" Classes="toolbar" Click="SaveAs_Click" VerticalAlignment="Center"
+                  Padding="7,0" ToolTip.Tip="{x:Static r:Strings.SaveAsTip}" Content="{x:Static r:Strings.SaveCopy}" />
+        </StackPanel>
+        <ToggleButton x:Name="GridToggle" Classes="toolbar" IsChecked="{Binding ShowGrid, Mode=TwoWay}"
+                      Padding="8,0"
+                      ToolTip.Tip="{x:Static r:Strings.ToggleGrid}" AutomationProperties.Name="{x:Static r:Strings.ShowGrid}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Width="15" Height="15" Data="M0,0h3v3h-3z M6,0h3v3h-3z M12,0h3v3h-3z M0,6h3v3h-3z M6,6h3v3h-3z M12,6h3v3h-3z M0,12h3v3h-3z M6,12h3v3h-3z M12,12h3v3h-3z" />
+            <TextBlock Text="{x:Static r:Strings.ShowGrid}" VerticalAlignment="Center" />
+          </StackPanel>
+        </ToggleButton>
+        <Button x:Name="ClearButton" Classes="toolbar" Click="Clear_Click" IsEnabled="{Binding HasInk}" Padding="8,0"
+                ToolTip.Tip="{x:Static r:Strings.ClearTitle}" AutomationProperties.Name="{x:Static r:Strings.Clear}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Width="15" Height="16" Data="M4,5H20L19,20Q19,22 17,22H7Q5,22 5,20ZM6,7L7,20H17L18,7Z M2,3H8V1H16V3H22V5H2Z M9,9H11V18H9Z M13,9H15V18H13Z" />
+            </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <Border x:Name="ToolRow" Grid.Row="1" Background="{StaticResource PanelBrush}" Padding="10,4" BorderThickness="0,1,0,1"
+            BorderBrush="{StaticResource HairlineBrush}">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Classes="icon" Click="Undo_Click" x:Name="UndoButton" IsEnabled="{Binding CanUndo}"
+                  ToolTip.Tip="{x:Static r:Strings.Undo}" AutomationProperties.Name="{x:Static r:Strings.Undo}">
+            <Path Classes="strokeIcon" Data="M9 5 L3 11 L9 17 M4 11 H15 Q21 11 21 17 V19" />
+          </Button>
+          <Button Classes="icon" Click="Redo_Click" x:Name="RedoButton" IsEnabled="{Binding CanRedo}"
+                  ToolTip.Tip="{x:Static r:Strings.Redo}" AutomationProperties.Name="{x:Static r:Strings.Redo}">
+            <Path Classes="strokeIcon" Data="M15 5 L21 11 L15 17 M20 11 H9 Q3 11 3 17 V19" />
+          </Button>
+          <Border Background="{StaticResource HairlineBrush}" Width="1" Height="22" Margin="8,0" />
+          <ListBox x:Name="Tools" ItemContainerTheme="{StaticResource ToolButton}"
+                   ItemsSource="{x:Static vm:DrawingViewModel.ToolCatalog}" SelectedIndex="{Binding ToolIndex, Mode=TwoWay}"
+                   SelectionMode="AlwaysSelected" Background="Transparent" VerticalAlignment="Center" Padding="0"
+                   AutomationProperties.Name="{x:Static r:Strings.Toolset}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:ToolChoice">
+                <Border Background="Transparent" Width="37" Height="36" ToolTip.Tip="{Binding Name}"
+                        AutomationProperties.Name="{Binding Name}">
+                  <Path Classes="strokeIcon" Data="{Binding Icon}" />
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Border Background="{StaticResource HairlineBrush}" Width="1" Height="22" Margin="8,0" />
+          <ToggleButton x:Name="SnapToggle" Classes="toolbar" IsVisible="{Binding !HasSelection}"
+                        IsChecked="{Binding Preferences.Snap, Mode=TwoWay}" ToolTip.Tip="{x:Static r:Strings.SnapTip}"
+                        Content="{x:Static r:Strings.Snap}" VerticalAlignment="Center" />
+          <Button Classes="icon" x:Name="DuplicateButton" Click="Duplicate_Click" IsVisible="{Binding HasSelection}"
+                  ToolTip.Tip="{x:Static r:Strings.Duplicate}" AutomationProperties.Name="{x:Static r:Strings.Duplicate}">
+            <Path Classes="strokeIcon" Data="M9 9 H21 V21 H9 Z M5 15 H3 V3 H15 V5" />
+          </Button>
+          <Button Classes="icon" x:Name="DeleteButton" Click="Delete_Click" IsVisible="{Binding HasSelection}"
+                  ToolTip.Tip="{x:Static r:Strings.Delete}" AutomationProperties.Name="{x:Static r:Strings.Delete}">
+            <Path Classes="strokeIcon" Data="M6 6 L18 18 M6 18 L18 6" />
+          </Button>
+          <Button x:Name="EditButton" Classes="toolbar" Padding="10,0" Margin="6,0,0,0" Click="Edit_Click"
+                  Content="{x:Static r:Strings.EditMenu}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="1" VerticalAlignment="Center">
+          <Button Classes="icon" Click="Quick_Click" Tag="text" ToolTip.Tip="Text (Ctrl+T)" AutomationProperties.Name="Insert text">
+            <Path Classes="strokeIcon" Data="M4 8 V4 H20 V8 M12 4 V20 M8 20 H16" />
+          </Button>
+          <Button Classes="icon" Click="Quick_Click" Tag="math" x:Name="FormulaButton" Content="∑" FontSize="21" ToolTip.Tip="Formula library (Ctrl+M)" AutomationProperties.Name="Formula library" />
+          <Button Classes="icon" Click="Quick_Click" Tag="image" ToolTip.Tip="Image (Ctrl+I)" AutomationProperties.Name="Insert image">
+            <Path Classes="strokeIcon" Data="M3 4 H21 V20 H3 Z M3 17 L9 11 L14 16 L17 13 L21 17 M15 8 A1.5 1.5 0 1 1 18 8 A1.5 1.5 0 1 1 15 8" />
+          </Button>
+          <Button Classes="icon" Click="Quick_Click" Tag="notes" x:Name="NotesButton" ToolTip.Tip="Notes (Ctrl+Shift+N)" AutomationProperties.Name="Notes">
+            <Path Classes="strokeIcon" Data="M4 3 H20 V15 L14 21 H4 Z M14 21 V15 H20 M8 8 H16 M8 12 H13" />
+          </Button>
+          <ToggleButton Classes="icon" x:Name="PanelButton" Click="Panel_Click" ToolTip.Tip="Tool options and pages" AutomationProperties.Name="Tool options">
+            <Path Classes="strokeIcon" Data="M3 4 H21 V20 H3 Z M14 4 V20 M17 8 H18 M17 12 H18" />
+          </ToggleButton>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid x:Name="CanvasRow" Grid.Row="2" ColumnDefinitions="*,Auto">
+      <Grid Background="{StaticResource PadBrush}" ClipToBounds="True">
+        <controls:InkPad x:Name="PenPad" ShowGrid="{Binding ShowGrid}" GridSpacing="{Binding GridSpacing}"
+                         PartialErase="{Binding Preferences.PartialErase}" StraightenOnHold="{Binding Preferences.StraightenOnHold}"
+                         Tool="{Binding Tool}" Cursor="Cross" Focusable="True" FocusAdorner="{x:Null}"
+                         AutomationProperties.Name="{Binding Title}" />
+        <Border x:Name="MeasureBadge" IsVisible="False" IsHitTestVisible="False" HorizontalAlignment="Center"
+                VerticalAlignment="Bottom" Margin="12,18" Padding="14,8" CornerRadius="9" Background="#F11C1B24"
+                BorderBrush="#70608E" BorderThickness="1">
+          <TextBlock x:Name="MeasureText" Foreground="#E3D8FF" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </Border>
+        <!-- Hover moves only the overlay. The ink layer can keep its cached drawing. -->
+        <Grid x:Name="EraserOverlay" Width="100" Height="100" HorizontalAlignment="Left" VerticalAlignment="Top"
+              IsVisible="False" IsHitTestVisible="False">
+          <Border x:Name="EraserRing" Width="{Binding Preferences.EraserDiameter}" Height="{Binding Preferences.EraserDiameter}"
+                  BorderThickness="1" BorderBrush="White" Background="#22AD95FF" CornerRadius="50" BoxShadow="0 0 0 1 #AA181721" />
+        </Grid>
+      </Grid>
+      <Border x:Name="Inspector" Grid.Column="1" Width="236" IsVisible="False" Background="#24242A" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1,0,0,0">
+        <TabControl x:Name="PanelTabs" Margin="12,6,12,12">
+          <TabControl.Styles>
+            <Style Selector="TabItem">
+              <Setter Property="FontSize" Value="14" />
+              <Setter Property="Padding" Value="11,6" />
+            </Style>
+          </TabControl.Styles>
+          <TabItem Header="Tool">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Spacing="10" Margin="3,10,5,0">
+                <TextBlock x:Name="ToolNameText" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock x:Name="ToolHintText" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                <StackPanel x:Name="StrokeOptions" Spacing="5">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <TextBlock Text="Width    [  ]" ToolTip.Tip="Use [ and ] to adjust stroke width" />
+                    <TextBlock Grid.Column="1" Foreground="{StaticResource AccentBrush}" Text="{Binding Preferences.Width, StringFormat={}{0:0.0} px}" />
+                  </Grid>
+                  <Slider x:Name="WidthSlider" Minimum="0.5" Maximum="12" TickFrequency="0.5" IsSnapToTickEnabled="True" Value="{Binding Preferences.Width, Mode=TwoWay}" />
+                  <UniformGrid Columns="3">
+                    <Button Classes="toolbar" Tag="1.5" Click="Width_Click" HorizontalAlignment="Stretch" Margin="2"><Border Width="30" Height="1.5" CornerRadius="3" Background="#DDD5FF"/></Button>
+                    <Button Classes="toolbar" Tag="3.5" Click="Width_Click" HorizontalAlignment="Stretch" Margin="2"><Border Width="30" Height="3.5" CornerRadius="3" Background="#DDD5FF"/></Button>
+                    <Button Classes="toolbar" Tag="7" Click="Width_Click" HorizontalAlignment="Stretch" Margin="2"><Border Width="30" Height="7" CornerRadius="3" Background="#DDD5FF"/></Button>
+                  </UniformGrid>
+                </StackPanel>
+                <StackPanel x:Name="PenOptions">
+                  <CheckBox Content="Pressure" IsChecked="{Binding Preferences.UsePressure, Mode=TwoWay}" />
+                  <CheckBox Content="Hold for a line" IsChecked="{Binding Preferences.StraightenOnHold, Mode=TwoWay}" />
+                  <TextBlock Text="Smoothing" Margin="0,12,0,0" />
+                  <Slider Minimum="0" Maximum="0.85" TickFrequency="0.05" IsSnapToTickEnabled="True" Value="{Binding Preferences.Smoothing, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel x:Name="EraseOptions" Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Diameter    [  ]" ToolTip.Tip="Use [ and ] to adjust eraser size" />
+                    <TextBlock Grid.Column="1" Foreground="{StaticResource AccentBrush}" Text="{Binding Preferences.EraserDiameter, StringFormat={}{0:0} px}" />
+                  </Grid>
+                  <Slider x:Name="EraserSize" Minimum="2" Maximum="96" TickFrequency="1" IsSnapToTickEnabled="True"
+                          Value="{Binding Preferences.EraserDiameter, Mode=TwoWay}" />
+                  <CheckBox Content="Partial eraser" IsChecked="{Binding Preferences.PartialErase, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel x:Name="GeometryOptions">
+                  <CheckBox x:Name="AngleLock" Content="15° steps  ·  Shift" ToolTip.Tip="Keep the start snap and constrain the direction instead of snapping the end" />
+                  <CheckBox Content="Enable snapping" IsChecked="{Binding Preferences.Snap, Mode=TwoWay}" />
+                  <CheckBox Content="Snap to grid" IsChecked="{Binding Preferences.SnapGrid, Mode=TwoWay}" />
+                  <CheckBox Content="Snap to endpoints" IsChecked="{Binding Preferences.SnapEndpoints, Mode=TwoWay}" />
+                </StackPanel>
+                <StackPanel x:Name="PanOptions">
+                  <CheckBox Content="Reverse zoom" IsChecked="{Binding Preferences.ReverseZoom, Mode=TwoWay}" />
+                  <Button Classes="toolbar" Click="Fit_Click" Content="Fit drawing" />
+                </StackPanel>
+                <StackPanel x:Name="SelectOptions" Spacing="5">
+                  <CheckBox x:Name="MultiPick" Content="Multi-select  ·  Shift" ToolTip.Tip="Tap to add or remove objects, then turn off to move the group" />
+                  <StackPanel x:Name="ConstructionPanel" IsVisible="False" Spacing="5" Margin="0,3,0,6">
+                    <TextBlock x:Name="ConstructionTitle" Foreground="#D7C6FF" TextWrapping="Wrap" FontWeight="SemiBold" />
+                    <StackPanel x:Name="ConstructionButtons" Spacing="4" />
+                  </StackPanel>
+                  <Border x:Name="DimensionCard" IsVisible="False" Background="#312E3C" CornerRadius="8" Padding="10">
+                    <StackPanel Spacing="6">
+                      <TextBlock x:Name="ShapeTitle" FontWeight="SemiBold" Foreground="#D7C6FF" />
+                      <TextBlock x:Name="LengthLabel" FontSize="12" />
+                      <TextBox x:Name="ShapeLength" MaxLength="24" AutomationProperties.Name="Length or radius in grid squares" />
+                      <StackPanel x:Name="AngleRow" Spacing="6">
+                        <TextBlock Text="Angle (degrees)" FontSize="12" />
+                        <TextBox x:Name="ShapeAngle" MaxLength="24" AutomationProperties.Name="Angle in degrees" />
+                      </StackPanel>
+                      <TextBlock x:Name="ShapeHelp" FontSize="12" Classes="muted" TextWrapping="Wrap" />
+                      <TextBlock x:Name="DimensionError" IsVisible="False" FontSize="12" Foreground="#FFACAC" TextWrapping="Wrap" />
+                      <Button x:Name="ApplyDimensions" Classes="toolbar" Click="Dimensions_Click" Content="Apply dimensions"
+                              HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#514074" />
+                    </StackPanel>
+                  </Border>
+                  <Button Classes="toolbar" Click="Quick_Click" Tag="all" Content="Select all" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                  <UniformGrid Columns="2">
+                    <Button Classes="toolbar" Click="Quick_Click" Tag="copy" Content="Copy" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    <Button Classes="toolbar" Click="Quick_Click" Tag="paste" Content="Paste" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                  </UniformGrid>
+                  <StackPanel Spacing="6" IsEnabled="{Binding HasSelection}">
+                    <UniformGrid Columns="2">
+                      <Button Classes="toolbar" Click="Quick_Click" Tag="left" Content="−15°" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                      <Button Classes="toolbar" Click="Quick_Click" Tag="right" Content="+15°" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                      <Button Classes="toolbar" Click="Quick_Click" Tag="shrink" Content="× 0.8" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                      <Button Classes="toolbar" Click="Quick_Click" Tag="grow" Content="× 1.25" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    </UniformGrid>
+                    <Button Classes="toolbar" Click="Quick_Click" Tag="recolor" Content="Apply current color" Margin="2,3" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    <TextBlock Text="Export selection" Classes="heading" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                      <Button Classes="toolbar" x:Name="PngButton" Click="ExportPng_Click" Content="PNG" Padding="4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                      <Button Grid.Column="1" Classes="toolbar" Click="ExportJpeg_Click" Content="JPEG" Padding="4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                      <Button Grid.Column="2" Classes="toolbar" x:Name="SelectionPdf" Click="Quick_Click" Tag="pdf" Content="PDF" Padding="4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="Pages">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Spacing="10" Margin="2,10,5,0">
+                <TextBlock Text="Print pages" Classes="heading" />
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <Button Classes="toolbar" x:Name="PagePrevious" Click="ChangePage_Click" Content="‹" ToolTip.Tip="Previous sheet (Page Up)" />
+                  <Button Grid.Column="1" Classes="icon" Width="100" x:Name="PagePosition" Click="ChangePage_Click" ToolTip.Tip="Fit current page" />
+                  <Button Grid.Column="2" Classes="toolbar" x:Name="PageNext" Click="ChangePage_Click" Content="›" ToolTip.Tip="Next sheet (Page Down)" />
+                </Grid>
+                <TextBlock Text="Paper size" Margin="0,6,0,0" />
+                <ComboBox x:Name="SheetSize" SelectedIndex="0" HorizontalAlignment="Stretch" AutomationProperties.Name="Sheet size">
+                  <ComboBoxItem Content="A4 · 210 × 297 mm" />
+                  <ComboBoxItem Content="A5 · 148 × 210 mm" />
+                  <ComboBoxItem Content="Letter · 8.5 × 11 in" />
+                </ComboBox>
+                <CheckBox x:Name="Landscape" Content="Landscape" />
+                <Button x:Name="AddPage" Classes="toolbar" Background="#514074" HorizontalAlignment="Stretch" Click="AddPage_Click" Content="+  Add sheet" />
+                <Button x:Name="ResizePage" Classes="toolbar" HorizontalAlignment="Stretch" Click="ResizePage_Click" Content="Resize current frame" />
+                <TextBlock TextWrapping="Wrap" FontSize="12" Classes="muted" Text="Resizing changes the page edges only. Your drawing stays in place. Reorder or remove frames in Export PDF." />
+                <CheckBox Content="Show page edges" IsChecked="{Binding Preferences.ShowPageEdges, Mode=TwoWay}" />
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+        </TabControl>
+      </Border>
+      <Border x:Name="PanelGrip" Grid.Column="1" HorizontalAlignment="Left" Width="9" Cursor="SizeWestEast"
+              IsVisible="{Binding #Inspector.IsVisible}" Background="Transparent" Focusable="True"
+              ToolTip.Tip="Drag to resize · Double-click to reset" AutomationProperties.Name="Resize tool panel">
+        <Border x:Name="GripMark" Width="3" Height="44" CornerRadius="2" Background="#66636F" />
+      </Border>
+    </Grid>
+
+    <Border x:Name="FloatingBar" Grid.Row="2" IsVisible="False" VerticalAlignment="Top" HorizontalAlignment="Left"
+            Margin="20,18,0,0" Background="#FA222229" Padding="6" CornerRadius="12" BorderBrush="#5B526D" BorderThickness="1"
+            BoxShadow="0 6 16 0 #45000000">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Border x:Name="Handle" Padding="6,0" Background="Transparent" Cursor="SizeAll" ToolTip.Tip="{x:Static r:Strings.DragBar}">
+          <Path Stroke="#93929F" StrokeLineCap="Round" StrokeThickness="3" VerticalAlignment="Center"
+                Data="M1 1 h0.1 M7 1 h0.1 M1 8 h0.1 M7 8 h0.1 M1 15 h0.1 M7 15 h0.1" />
+        </Border>
+        <ListBox ItemContainerTheme="{StaticResource ToolButton}" ItemsSource="{x:Static vm:DrawingViewModel.ToolCatalog}"
+                 SelectedIndex="{Binding ToolIndex, Mode=TwoWay}" SelectionMode="AlwaysSelected"
+                 Background="Transparent" VerticalAlignment="Center" Padding="0">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ToolChoice">
+              <Border Background="Transparent" Width="37" Height="36" ToolTip.Tip="{Binding Name}">
+                <Path Classes="strokeIcon" Data="{Binding Icon}" />
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <views:InkColorPicker x:Name="FloatPicker" />
+        <Border Background="{StaticResource HairlineBrush}" Width="1" Height="22" />
+        <Button Classes="icon" Click="Undo_Click" IsEnabled="{Binding CanUndo}" ToolTip.Tip="{x:Static r:Strings.Undo}">
+          <Path Classes="strokeIcon" Data="M9 5 L3 11 L9 17 M4 11 H15 Q21 11 21 17 V19" />
+        </Button>
+        <Button Classes="icon" Click="Redo_Click" IsEnabled="{Binding CanRedo}" ToolTip.Tip="{x:Static r:Strings.Redo}">
+          <Path Classes="strokeIcon" Data="M15 5 L21 11 L15 17 M20 11 H9 Q3 11 3 17 V19" />
+        </Button>
+        <Button x:Name="ExitFocusButton" Classes="toolbar" Click="ExitFocus_Click" ToolTip.Tip="{x:Static r:Strings.FocusExitHint}"
+                Background="#514074" Content="{x:Static r:Strings.LeaveFocus}" />
+      </StackPanel>
+    </Border>
+    <Grid x:Name="FooterRow" Height="38" Grid.Row="3" ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="20,0" VerticalAlignment="Center">
+      <Path Data="M 13,7 A 6,6 0 1 1 1,7 A 6,6 0 1 1 13,7 Z M 7,6.8 v3 M 7,4.2 v0.2"
+            Stroke="{StaticResource MutedBrush}" StrokeThickness="1.3" StrokeLineCap="Round" VerticalAlignment="Center" />
+      <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto,*" Margin="9,0,10,0" VerticalAlignment="Center">
+        <TextBlock Classes="muted" FontSize="12" Text="{Binding FileStatus}" ToolTip.Tip="{Binding FileHint}"
+                   Margin="0,0,12,0" />
+        <TextBlock Grid.Column="1" Foreground="{StaticResource AccentBrush}" FontSize="12" Text="{x:Static r:Strings.PenOnly}" Margin="0,0,12,0"
+                   IsVisible="{Binding Preferences.PenOnly}" />
+        <TextBlock Grid.Column="2" Classes="muted" FontSize="12" Text="{Binding Footer}" TextTrimming="CharacterEllipsis" />
+      </Grid>
+      <TextBlock Grid.Column="2" Classes="muted" FontSize="12" Text="{x:Static r:Strings.Strokes}" Margin="0,0,8,0" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="3" FontSize="12" Text="{Binding StrokeCount}" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="18,0,0,0" Spacing="2">
+        <Button Classes="icon" Content="−" Click="ZoomOut_Click" ToolTip.Tip="{x:Static r:Strings.ZoomOut}" />
+        <Button Classes="icon" Content="{Binding ZoomText}" Click="Reset_Click" Width="58" FontSize="12"
+                ToolTip.Tip="{x:Static r:Strings.ResetView}" />
+        <Button x:Name="ZoomInButton" Classes="icon" Content="+" Click="ZoomIn_Click" ToolTip.Tip="{x:Static r:Strings.ZoomIn}" />
+        <Button x:Name="FitButton" Classes="icon" Content="{x:Static r:Strings.Fit}" FontSize="12"
+                Click="Fit_Click" ToolTip.Tip="{x:Static r:Strings.FitTip}" />
+      </StackPanel>
+    </Grid>
+    <Border x:Name="LabelOverlay" Grid.RowSpan="4" IsVisible="False" Background="#A00C0C12">
+      <Border Width="480" Padding="22" CornerRadius="14" Background="{StaticResource PanelBrush}"
+              BorderThickness="1" BorderBrush="#514962" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock x:Name="LabelHeading" FontWeight="SemiBold" FontSize="18" />
+          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="6">
+            <Button Classes="toolbar" Content="a/b" Tag="0" Click="Snippet_Click" ToolTip.Tip="Fraction" />
+            <Button Grid.Column="1" Classes="toolbar" Content="√x" Tag="1" Click="Snippet_Click" ToolTip.Tip="Square root" />
+            <Button Grid.Column="2" Classes="toolbar" Content="x²" Tag="2" Click="Snippet_Click" ToolTip.Tip="Power" />
+            <Button Grid.Column="3" Classes="toolbar" Content="x₁" Tag="3" Click="Snippet_Click" ToolTip.Tip="Subscript" />
+            <Button Grid.Column="4" Classes="toolbar" x:Name="BrowseFormulas" Content="∑  Library" ToolTip.Tip="Browse formulas (Ctrl+M)" HorizontalAlignment="Stretch" />
+          </Grid>
+          <TextBox x:Name="LabelInput" AcceptsReturn="True" ClearSelectionOnLostFocus="False" Height="86" MaxLength="4096" FontSize="17"
+                   PlaceholderText="{x:Static r:Strings.InsertHint}" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+          <TextBlock x:Name="MathHint" Classes="muted" Text="Use $…$ for inline math. Preview" FontSize="12" />
+          <Border CornerRadius="8" ClipToBounds="True" Background="#1B1B21">
+            <controls:LabelPreview x:Name="Preview" Height="78" IsHitTestVisible="False" />
+          </Border>
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+            <TextBlock Text="{x:Static r:Strings.LabelSize}" VerticalAlignment="Center" />
+            <Slider Grid.Column="1" x:Name="LabelSize" Minimum="8" Maximum="96" Value="24" IsSnapToTickEnabled="True" TickFrequency="1" />
+            <TextBlock Grid.Column="2" Text="{Binding #LabelSize.Value, StringFormat={}{0:0} px}" VerticalAlignment="Center" />
+          </Grid>
+          <TextBlock Text="{x:Static r:Strings.InsertHelp}" Classes="muted" FontSize="12" />
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Classes="toolbar" Click="DismissOverlay_Click" Content="{x:Static r:Strings.Cancel}" />
+            <Button x:Name="ApplyLabel" Classes="toolbar" Click="ApplyLabel_Click" Content="{x:Static r:Strings.ApplyLabel}" Background="#514074" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+    <Border x:Name="FormulaOverlay" Grid.RowSpan="4" IsVisible="False" Background="#A00C0C12" Padding="16,12">
+      <views:FormulaLibrary x:Name="Catalog" MaxWidth="900" MaxHeight="540" />
+    </Border>
+  </Grid>
+</UserControl>

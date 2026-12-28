@@ -1,0 +1,401 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LemmaPlusPlus.Desktop.ViewModels"
+        xmlns:ink="using:LemmaPlusPlus.Core.Ink"
+        xmlns:views="using:LemmaPlusPlus.Desktop.Views"
+        xmlns:controls="using:LemmaPlusPlus.Desktop.Controls"
+        xmlns:r="using:LemmaPlusPlus.Desktop.Resources"
+        x:Class="LemmaPlusPlus.Desktop.Views.MainWindow"
+        x:DataType="vm:HomeViewModel"
+        Title="{Binding Version}" Icon="/Assets/Prism.png"
+        Width="1300" Height="700" MinWidth="780" MinHeight="530"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Border.tab">
+      <Setter Property="Background" Value="#232329" />
+      <Setter Property="CornerRadius" Value="7,7,0,0" />
+      <Setter Property="BorderThickness" Value="0,2,0,0" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.tab.active">
+      <Setter Property="Background" Value="{StaticResource ChromeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+    <Style Selector="Grid#TabBar Button">
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Foreground" Value="#CECDDA" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="Button.nav, Button.tile, Button.entry">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,0" />
+    </Style>
+    <Style Selector="Button.nav">
+      <Setter Property="Height" Value="44" />
+    </Style>
+    <Style Selector="Button.nav.selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#403652" />
+      <Setter Property="Foreground" Value="#E3D8FF" />
+    </Style>
+    <Style Selector="Button.nav Path">
+      <Setter Property="Stroke" Value="{StaticResource MutedBrush}" />
+      <Setter Property="StrokeThickness" Value="1.7" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="Width" Value="22" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.nav.selected Path">
+      <Setter Property="Stroke" Value="#CBB6FF" />
+    </Style>
+    <Style Selector="Button.nav TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.tile">
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.tile:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#D2C0FF" />
+    </Style>
+    <Style Selector="Border.paper">
+      <Setter Property="Height" Value="124" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="#4A4953" />
+    </Style>
+    <Style Selector="Border.paper.primary">
+      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.tile:pointerover Border.paper">
+      <Setter Property="BorderBrush" Value="#D5BFFF" />
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+    <Grid x:Name="HomeScreen" ColumnDefinitions="216,*" IsVisible="{Binding !IsEditing}">
+      <Border BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="12,22,12,16">
+          <StackPanel Orientation="Horizontal" Spacing="11" Margin="10,0,0,30">
+            <Image Source="/Assets/Prism.png" Width="40" Height="40" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <TextBlock Text="{x:Static r:Strings.AppTitle}" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </StackPanel>
+          <StackPanel Grid.Row="1" Spacing="5">
+            <Button x:Name="HomeButton" Classes="nav" Classes.selected="{Binding !FavoritesOnly}" Click="Home_Click"
+                    AutomationProperties.Name="{x:Static r:Strings.Home}">
+              <StackPanel Orientation="Horizontal" Spacing="13">
+                <Path Data="M2,9 L11,1 L20,9 V20 H14 V13 H8 V20 H2 Z" />
+                <TextBlock Text="{x:Static r:Strings.Home}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="OpenButton" Classes="nav" Click="Open_Click" ToolTip.Tip="{x:Static r:Strings.OpenTip}">
+              <StackPanel Orientation="Horizontal" Spacing="13">
+                <Path Data="M2 18 V4 H9 L12 7 H19 V10 M2 18 L5 10 H22 L19 18 Z" />
+                <TextBlock Text="{x:Static r:Strings.OpenFile}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="FavoritesButton" Classes="nav" Classes.selected="{Binding FavoritesOnly}" Click="Favorites_Click"
+                    AutomationProperties.Name="{x:Static r:Strings.Favorites}">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+                <Path Data="{StaticResource StarShape}" />
+                <TextBlock Grid.Column="1" Text="{x:Static r:Strings.Favorites}" />
+                <TextBlock Grid.Column="2" FontSize="12" Classes="muted" Text="{Binding FavoriteCount}" />
+              </Grid>
+            </Button>
+            <Button x:Name="HomeNotes" Classes="nav" ToolTip.Tip="Notes (Ctrl+Shift+N)">
+              <StackPanel Orientation="Horizontal" Spacing="13">
+                <Path Data="M3 2 H20 V14 L14 20 H3 Z M14 20 V14 H20 M7 7 H16 M7 11 H12" />
+                <TextBlock Text="Notes" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Spacing="5">
+            <Button x:Name="ShortcutsButton" Classes="nav" AutomationProperties.Name="{x:Static r:Strings.Shortcuts}">
+              <Button.Flyout>
+                <Flyout Placement="TopEdgeAlignedLeft">
+                  <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="14" ColumnSpacing="36" Margin="4">
+                    <TextBlock Text="{x:Static r:Strings.NewSketch}" />
+                    <TextBlock Text="Ctrl + N" Grid.Column="1" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.Settings}" Grid.Row="1" />
+                    <TextBlock Text="Ctrl + ," Grid.Column="1" Grid.Row="1" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.Return}" Grid.Row="2" />
+                    <TextBlock Text="Esc" Grid.Column="1" Grid.Row="2" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.OpenFile}" Grid.Row="3" />
+                    <TextBlock Text="Ctrl + O" Grid.Column="1" Grid.Row="3" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.FileHelp}" Grid.Row="4" />
+                    <TextBlock Text="Ctrl + S" Grid.Column="1" Grid.Row="4" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.SaveAs}" Grid.Row="5" />
+                    <TextBlock Text="Ctrl + Shift + S" Grid.Column="1" Grid.Row="5" Classes="muted" />
+                    <TextBlock Text="{x:Static r:Strings.UndoHelp}" Grid.Row="6" />
+                    <TextBlock Text="Ctrl + Z / Y" Grid.Column="1" Grid.Row="6" Classes="muted" />
+                    <TextBlock Text="Notes" Grid.Row="7" />
+                    <TextBlock Text="Ctrl + Shift + N" Grid.Column="1" Grid.Row="7" Classes="muted" />
+                  </Grid>
+                </Flyout>
+              </Button.Flyout>
+              <StackPanel Orientation="Horizontal" Spacing="13">
+                <Path Data="M 3,4 H 19 Q 21,4 21,6 V16 Q21,18 19,18 H3 Q1,18 1,16 V6 Q1,4 3,4Z M5,8h.1 M9,8h.1 M13,8h.1 M17,8h.1 M5,11h.1 M9,11h.1 M13,11h.1 M17,11h.1 M8,14h6" />
+                <TextBlock Text="{x:Static r:Strings.Shortcuts}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="SettingsButton" Classes="nav" Click="Settings_Click" ToolTip.Tip="{x:Static r:Strings.PenTestHint}"
+                    AutomationProperties.Name="{x:Static r:Strings.Settings}">
+              <StackPanel Orientation="Horizontal" Spacing="13">
+                <Path Data="M9,1 H13 L14,3.8 16,4.8 18.8,4.3 20.8,7.7 18.8,10 V12 L20.8,14.3 18.8,17.7 16,17.2 14,18.2 13,21 H9 L8,18.2 6,17.2 3.2,17.7 1.2,14.3 3.2,12 V10 L1.2,7.7 3.2,4.3 6,4.8 8,3.8 Z M14.4,11 A3.4,3.4 0 1 1 7.6,11 A3.4,3.4 0 1 1 14.4,11" />
+                <TextBlock Text="{x:Static r:Strings.Settings}" />
+              </StackPanel>
+            </Button>
+            <Border Height="1" Background="{StaticResource HairlineBrush}" Margin="12,8" />
+            <TextBlock Text="{Binding Version}" Classes="muted" FontSize="12" Margin="14,0,0,2" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" Background="{StaticResource PanelBrush}">
+        <Grid Margin="36,34,36,20" RowDefinitions="Auto,Auto,*,Auto">
+          <StackPanel IsVisible="{Binding !FavoritesOnly}">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,22">
+              <TextBlock Text="{x:Static r:Strings.Create}" FontSize="27" FontWeight="SemiBold" />
+              <Button Grid.Column="1" x:Name="NewPageButton" Classes="toolbar" Click="Page_Click"
+                      Content="+  A4 sheet" ToolTip.Tip="Start a squared A4 page on white paper" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+              <Button Grid.Column="0" x:Name="CanvasButton" Classes="tile" Click="Create_Click"
+                      Tag="{x:Static ink:PaperKind.Canvas}" AutomationProperties.Name="{x:Static r:Strings.Canvas}">
+                <StackPanel Spacing="12">
+                  <Border Classes="paper primary">
+                    <Border CornerRadius="8" ClipToBounds="True">
+                      <Grid>
+                        <controls:PaperPreview Kind="Canvas" />
+                        <Path Stroke="{StaticResource AccentBrush}" StrokeThickness="4" StrokeLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Data="M 40,19 C 28,7 24,3 17,3 C -2,3 -2,35 17,35 C 32,35 48,3 63,3 C 82,3 82,35 63,35 C 56,35 52,31 40,19" />
+                      </Grid>
+                    </Border>
+                  </Border>
+                  <TextBlock Text="{x:Static r:Strings.Canvas}" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Grid.Column="1" x:Name="BlankButton" Classes="tile" Click="Create_Click"
+                      Tag="{x:Static ink:PaperKind.Blank}" AutomationProperties.Name="{x:Static r:Strings.Blank}">
+                <StackPanel Spacing="12">
+                  <Border Classes="paper">
+                    <Border CornerRadius="8" ClipToBounds="True">
+                      <Grid>
+                        <controls:PaperPreview Kind="Blank" />
+                      </Grid>
+                    </Border>
+                  </Border>
+                  <TextBlock Text="{x:Static r:Strings.Blank}" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Grid.Column="2" x:Name="GridPaperButton" Classes="tile" Click="Create_Click"
+                      Tag="{x:Static ink:PaperKind.GridPaper}" AutomationProperties.Name="{x:Static r:Strings.GridPaper}">
+                <StackPanel Spacing="12">
+                  <Border Classes="paper">
+                    <Border CornerRadius="8" ClipToBounds="True">
+                      <Grid>
+                        <controls:PaperPreview Kind="GridPaper" />
+                      </Grid>
+                    </Border>
+                  </Border>
+                  <TextBlock Text="{x:Static r:Strings.GridPaper}" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <Button Grid.Column="3" x:Name="DarkGridButton" Classes="tile" Click="Create_Click"
+                      Tag="{x:Static ink:PaperKind.DarkGrid}" AutomationProperties.Name="{x:Static r:Strings.DarkGrid}">
+                <StackPanel Spacing="12">
+                  <Border Classes="paper">
+                    <Border CornerRadius="8" ClipToBounds="True">
+                      <Grid>
+                        <controls:PaperPreview Kind="DarkGrid" />
+                      </Grid>
+                    </Border>
+                  </Border>
+                  <TextBlock Text="{x:Static r:Strings.DarkGrid}" HorizontalAlignment="Center" />
+                </StackPanel>
+              </Button>
+            </Grid>
+            <Border Height="1" Margin="0,34,0,26" Background="{StaticResource HairlineBrush}" />
+          </StackPanel>
+
+          <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding ListTitle}" FontSize="23" FontWeight="SemiBold" />
+          </Grid>
+          <Grid Grid.Row="2">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasSketches}">
+              <Viewbox Height="76" Margin="0,0,0,16">
+                <Canvas Width="134" Height="94">
+                  <Path Stroke="#696078" StrokeThickness="1.4" StrokeDashArray="3,4" Data="M 5,57 C 16,4 120,18 129,60 C133,87 45,98 14,72" />
+                  <Path Stroke="#78718E" StrokeThickness="1.8" Fill="#302D3B" StrokeJoin="Round"
+                        Data="M26,20 L82,8 L96,72 L40,84 Z" />
+                  <Path Stroke="#B8A0EE" StrokeThickness="2" Fill="#383249" StrokeJoin="Round"
+                        Data="M47,6 L89,13 L104,34 L94,89 L35,79 Z M89,13 L86,31 L104,34" />
+                  <Path Stroke="#BC9BFF" StrokeThickness="2.6" StrokeJoin="Round" StrokeLineCap="Round"
+                        Data="M48,62 L70,33 L84,68 Z" />
+                  <Path Stroke="#9382C0" StrokeThickness="1.5" StrokeLineCap="Round" Data="M46,70 L69,74 M8,26 h10 M13,21 v10 M113,45 h12 M119,39 v12" />
+                  <Ellipse Canvas.Left="69" Canvas.Top="31" Width="4" Height="4" Fill="#E3D4FF" />
+                </Canvas>
+              </Viewbox>
+              <TextBlock HorizontalAlignment="Center" Text="{Binding EmptyTitle}" FontSize="17" FontWeight="SemiBold" />
+              <TextBlock HorizontalAlignment="Center" Text="{Binding EmptyHint}" Classes="muted" Margin="0,6,0,0" />
+            </StackPanel>
+            <ScrollViewer IsVisible="{Binding HasSketches}" Margin="0,12,0,0" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl x:Name="RecentList" ItemsSource="{Binding Sketches}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:DrawingViewModel">
+                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource HairlineBrush}" Padding="0,5">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Button Classes="entry" Height="52" Click="Resume_Click" AutomationProperties.Name="{Binding Title}"
+                                ToolTip.Tip="{Binding FileHint}">
+                          <Grid ColumnDefinitions="Auto,*,0.6*,Auto" ColumnSpacing="14">
+                            <Border CornerRadius="5" Width="42" Height="32" ClipToBounds="True" BorderThickness="1" BorderBrush="#5E5969">
+                              <controls:PaperPreview Kind="{Binding Kind}" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding FileStatus}" TextTrimming="CharacterEllipsis" Classes="muted" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="3" Text="{Binding LastOpened}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static r:Strings.LastOpened}" />
+                          </Grid>
+                        </Button>
+                        <Button Grid.Column="1" Classes="icon" Click="Favorite_Click" ToolTip.Tip="{x:Static r:Strings.Favorite}"
+                                AutomationProperties.Name="{x:Static r:Strings.Favorite}">
+                          <Path Classes="star" Classes.filled="{Binding IsFavorite}" Data="{StaticResource StarShape}" />
+                        </Button>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+          <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="9" Margin="0,14,0,0">
+            <Path Data="M 13,7 A 6,6 0 1 1 1,7 A 6,6 0 1 1 13,7 Z M 7,6.8 v3 M 7,4.2 v0.2"
+                  Stroke="{StaticResource MutedBrush}" StrokeThickness="1.3" StrokeLineCap="Round" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding SessionNote}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Grid>
+    <Grid x:Name="WorkspaceHost" RowDefinitions="Auto,*" IsVisible="{Binding IsEditing}">
+      <Border x:Name="TabHost" Background="#17171C">
+        <Grid x:Name="TabBar" Height="36" ColumnDefinitions="*,Auto" Margin="8,0" IsVisible="{Binding ShowTabs}">
+          <ScrollViewer x:Name="TabScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+            <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,4,0,0">
+              <ItemsControl x:Name="Tabs" ItemsSource="{Binding Tabs}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:DrawingViewModel">
+                    <Border Classes="tab" Classes.active="{Binding CurrentTab}">
+                      <StackPanel Orientation="Horizontal" Margin="0,0,3,0">
+                        <Button Click="Tab_Click" ToolTip.Tip="{Binding FileHint}">
+                          <StackPanel Orientation="Horizontal" Spacing="7">
+                            <Ellipse Width="6" Height="6" Fill="{StaticResource AccentBrush}" IsVisible="{Binding IsDirty}" />
+                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" MaxWidth="135" MinWidth="58" />
+                          </StackPanel>
+                        </Button>
+                        <Button Click="TabClose_Click" ToolTip.Tip="{x:Static r:Strings.TabClose}"
+                                Padding="6,0" Content="×" FontSize="16" Width="24" Height="24" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button x:Name="AddTab" Click="AddTab_Click" ToolTip.Tip="{x:Static r:Strings.NewSketchTab}"
+                      Content="+" FontSize="20" Padding="8,0" />
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="8,0,0,0">
+            <Button x:Name="CommandButton" Click="Commands_Click" ToolTip.Tip="{x:Static r:Strings.CommandTip}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Path Data="M11 6 A5 5 0 1 1 1 6 A5 5 0 1 1 11 6 M10 10 L15 15" Stroke="#CECDDA" StrokeThickness="1.5" />
+                <TextBlock Text="{x:Static r:Strings.QuickCommands}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="FocusButton" Click="Focus_Click" ToolTip.Tip="{x:Static r:Strings.FocusTip}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Path Data="M1 6 V1 H6 M10 1 H15 V6 M15 10 V15 H10 M6 15 H1 V10" Stroke="#CECDDA" StrokeThickness="1.5" />
+                <TextBlock Text="{x:Static r:Strings.EnterFocus}" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="PrintButton" Click="Print_Click" ToolTip.Tip="{x:Static r:Strings.PdfTip}"
+                    Background="#39314F" Foreground="#D9CAFF" Content="{x:Static r:Strings.ShowPdf}" />
+            <Button x:Name="EditorSettings" Click="Settings_Click" ToolTip.Tip="Settings (Ctrl+,)" Padding="7,0" AutomationProperties.Name="Settings">
+              <Path Stroke="#CECDDA" StrokeThickness="1.5" StrokeLineCap="Round" Data="M1 3 H4 M8 3 H17 M1 9 H10 M14 9 H17 M1 15 H4 M8 15 H17 M4 3 A2 2 0 1 1 8 3 A2 2 0 1 1 4 3 M10 9 A2 2 0 1 1 14 9 A2 2 0 1 1 10 9 M4 15 A2 2 0 1 1 8 15 A2 2 0 1 1 4 15" />
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <views:DrawingView Grid.Row="1" x:Name="Drawing" DataContext="{Binding Active}" BackRequested="Drawing_BackRequested" />
+    </Grid>
+    <views:PrintView x:Name="Print" IsVisible="False" />
+    <Border x:Name="CommandShade" Background="#990C0C12" IsVisible="False">
+      <Border Width="520" Padding="14" CornerRadius="14" Background="{StaticResource PanelBrush}"
+              BorderThickness="1" BorderBrush="#514962" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid RowDefinitions="Auto,300,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBox x:Name="CommandSearch" PlaceholderText="{x:Static r:Strings.CommandPrompt}" FontSize="16" />
+            <Button Grid.Column="1" x:Name="CommandCancel" Classes="icon" Content="×" FontSize="20"
+                    AutomationProperties.Name="{x:Static r:Strings.Cancel}" ToolTip.Tip="{x:Static r:Strings.Cancel}" />
+          </Grid>
+          <ListBox Grid.Row="1" x:Name="CommandList" Background="Transparent" Padding="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="views:WorkspaceCommand">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="4,2">
+                  <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Shortcut}" FontSize="12" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock x:Name="EmptyCommands" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Classes="muted" Text="{x:Static r:Strings.NoCommand}" />
+          <TextBlock Grid.Row="2" Classes="muted" FontSize="12" Margin="6,4" Text="{x:Static r:Strings.CommandHint}" />
+        </Grid>
+      </Border>
+    </Border>
+    <Grid x:Name="NotesLayer" IsVisible="False">
+      <Border x:Name="NotesOutside" Background="Transparent" />
+      <views:NotesView x:Name="NotesPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Width="392" />
+    </Grid>
+    <Grid x:Name="SettingsLayer" ColumnDefinitions="3*,2*" IsVisible="False" ClipToBounds="True">
+      <Border x:Name="SettingsShade" Grid.ColumnSpan="2" Background="#96090910" />
+      <Border Grid.Column="1" x:Name="SettingsDrawer" Background="{StaticResource PanelBrush}"
+              BorderBrush="#484651" BorderThickness="1,0,0,0" BoxShadow="-6 0 24 0 #38000000">
+        <views:SettingsView x:Name="SettingsPane" DataContext="{Binding PenTest}" />
+      </Border>
+    </Grid>
+    <Border x:Name="MessageShade" Background="#990C0C12" IsVisible="False">
+      <Border Width="430" Padding="26" CornerRadius="14" Background="{StaticResource PanelBrush}"
+              BorderThickness="1" BorderBrush="#514962" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <TextBlock x:Name="MessageHeading" FontWeight="SemiBold" FontSize="19" TextWrapping="Wrap" />
+          <TextBlock x:Name="MessageBody" Classes="muted" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,6,0,0">
+            <Button x:Name="CancelButton" Classes="toolbar" Click="Cancel_Click" />
+            <Button x:Name="DiscardButton" Classes="toolbar" Click="Discard_Click" Content="{x:Static r:Strings.Discard}" />
+            <Button x:Name="SaveAllButton" Classes="toolbar" Click="SaveAll_Click" Content="{x:Static r:Strings.SaveAll}" Background="#514074" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+    <Border x:Name="BusyShade" Background="#660C0C12" IsVisible="False">
+      <TextBlock Text="{x:Static r:Strings.Working}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+  </Grid>
+</Window>

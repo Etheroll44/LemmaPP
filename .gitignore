@@ -1,0 +1,33 @@
+# Build and test output
+[Bb]in/
+[Oo]bj/
+TestResults/
+artifacts/
+*.lemma
+!samples/right-triangle.lemma
+*.recovery
+.lemma-*.tmp
+*.user
+*.suo
+*.binlog
+*.trx
+*.coverage
+*.coveragexml
+*.nupkg
+*.log
+
+# Local tools and editors
+.vs/
+.idea/
+.vscode/
+.worktrees/
+.DS_Store
+Thumbs.db
+
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pubxml.user

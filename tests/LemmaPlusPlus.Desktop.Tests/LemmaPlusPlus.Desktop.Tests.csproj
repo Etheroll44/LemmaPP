@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/LemmaPlusPlus.Desktop/LemmaPlusPlus.Desktop.csproj" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <None Include="../../samples/right-triangle.lemma" Link="right-triangle.lemma" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

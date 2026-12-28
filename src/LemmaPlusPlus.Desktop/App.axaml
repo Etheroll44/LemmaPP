@@ -1,0 +1,80 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LemmaPlusPlus.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <StreamGeometry x:Key="StarShape">M 11,1 L 14,7.5 L 21,8.5 L 16,13.5 L 17.2,21 L 11,17.4 L 4.8,21 L 6,13.5 L 1,8.5 L 8,7.5 Z</StreamGeometry>
+    <SolidColorBrush x:Key="ChromeBrush" Color="#1E1E23" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#25252B" />
+    <SolidColorBrush x:Key="PadBrush" Color="#303035" />
+    <SolidColorBrush x:Key="HairlineBrush" Color="#3B3B44" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#AB8CFF" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#ECECF1" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#B2B1BF" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#AB8CFF" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource ChromeBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="FontFamily" Value="avares://Avalonia.Fonts.Inter/Assets#Inter" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    </Style>
+    <Style Selector="Button.icon, ToggleButton.icon">
+      <Setter Property="Width" Value="38" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="ToggleButton.icon:checked /template/ ContentPresenter">
+      <Setter Property="Background" Value="#39314F" />
+    </Style>
+    <Style Selector="Path.star">
+      <Setter Property="Stroke" Value="{StaticResource MutedBrush}" />
+      <Setter Property="StrokeThickness" Value="1.7" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+    <Style Selector="Path.star.filled">
+      <Setter Property="Stroke" Value="{StaticResource AccentBrush}" />
+      <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
+    </Style>
+    <Style Selector="Button.toolbar, ToggleButton.toolbar">
+      <Setter Property="Height" Value="34" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="13,0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+      <Setter Property="Background" Value="#303036" />
+      <Setter Property="BorderBrush" Value="#46464D" />
+    </Style>
+    <Style Selector="Button.toolbar:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2B2B31" />
+      <Setter Property="Foreground" Value="#9595A2" />
+      <Setter Property="BorderBrush" Value="#38383F" />
+    </Style>
+    <Style Selector="ToggleButton.toolbar:checked /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="#CFBFFF" />
+      <Setter Property="Background" Value="#39314F" />
+      <Setter Property="BorderBrush" Value="#645385" />
+    </Style>
+    <Style Selector="ToggleButton.toolbar:checked:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#483B68" />
+    </Style>
+  </Application.Styles>
+</Application>
