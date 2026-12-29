@@ -1,18 +1,38 @@
 # Lemma++
 
-**Lemma 0.5.0 - Beta** · **Made with AI** · [Release notes](CHANGELOG.md)
+**Lemma++ 0.5.0 Beta** · [Download for Windows or Linux](https://github.com/Etheroll44/LemmaPP/releases/tag/v0.5.0-beta) · [Release notes](CHANGELOG.md) · **Made with AI**
 
 A desktop sketchbook for handwritten notes and geometry. Built with C# 14, .NET 10, Avalonia and SkiaSharp.
 
 You can work across tabs, mix handwriting with formulas and pictures, keep notes and export selected regions as PDF pages or images. Recent files, favourites and settings stay on this device. No account is needed.
 
-**Opening an older drawing?** Use **Save as** to keep the original. This build reads [formats 1–3](docs/FILES.md). Saving a drawing with embedded notes uses format 3. Older builds may be unable to open the result.
-
 ![Right triangle, circumcircle and handwritten equation in Lemma++](docs/images/editor.png)
 
-**Try the [right triangle sample](samples/right-triangle.lemma).** Choose **Open file** on [Home](docs/images/home.png), select the example and press **F** to fit the drawing. Use **V** to draw a loop around the triangle and circle. Drag them away from the equation and use **Save as** to keep your own copy.
+## Download and run
 
-Extract the entire ZIP for your platform and keep its libraries together. Both builds require the .NET 10 runtime. On Windows x64 open `LemmaPlusPlus.Desktop.exe`. On Linux x64 run `dotnet LemmaPlusPlus.Desktop.dll` from the extracted directory.
+Open [**Assets** on the beta release page](https://github.com/Etheroll44/LemmaPP/releases/tag/v0.5.0-beta) and choose the **standalone** archive for your system. Both include .NET 10, so you can run Lemma++ without installing .NET or the SDK. The **Source code** archives are for developers.
+
+| Platform | Archive | How to start |
+| --- | --- | --- |
+| Windows x64 | `Lemma-0.5.0-beta-win-x64-standalone.zip` | Choose **Extract All**, open the extracted folder and double-click `Lemma++.exe`. |
+| Linux x64 (experimental) | `Lemma-0.5.0-beta-linux-x64-standalone.tar.gz` | Extract the archive and run `./Lemma++` in the extracted folder on a Linux desktop. |
+
+Each archive contains the executable and a `licenses/` folder. If you have an earlier beta package, extract the new one into a fresh folder.
+
+On Linux, open a terminal in the folder containing the download and run the following commands. The archive preserves the executable permission.
+
+```sh
+mkdir -p LemmaPP-0.5.0
+tar -xzf Lemma-0.5.0-beta-linux-x64-standalone.tar.gz -C LemmaPP-0.5.0
+cd LemmaPP-0.5.0
+./Lemma++
+```
+
+If your extraction tool dropped the executable permission, run `chmod +x ./Lemma++` and try again. Windows launch was verified. The Linux package has been checked for format and permissions, but still needs a native desktop test.
+
+**Opening an older drawing?** Use **Save as** to keep the original. This build reads [formats 1–3](docs/FILES.md). Saving a drawing with embedded notes uses format 3. Older builds may be unable to open the result.
+
+**Try the [right triangle sample](samples/right-triangle.lemma).** Choose **Open file** on [Home](docs/images/home.png), select the example and press **F** to fit the drawing. Use **V** to draw a loop around the triangle and circle. Drag them away from the equation and use **Save as** to keep your own copy.
 
 ## Run from source
 
@@ -23,20 +43,16 @@ dotnet restore LemmaPlusPlus.slnx --locked-mode
 dotnet run --project src/LemmaPlusPlus.Desktop --no-restore
 ```
 
-On Windows, build a local folder for a PC of the same architecture with .NET 10 installed. A clean Release build avoids reusing debug symbol paths from previous builds. Open `artifacts/windows/LemmaPlusPlus.Desktop.exe` and keep the adjacent libraries and `runtimes` folder together. These commands only update the local copy.
+### Build a standalone executable
+
+Run the command for your target platform from the repository root. The SDK downloads the runtime packs from NuGet on the first build. The platform-specific lock files go under `obj/` to keep the repository lock files intact.
 
 ```sh
-dotnet clean src/LemmaPlusPlus.Desktop -c Release
-dotnet publish src/LemmaPlusPlus.Desktop -c Release --no-restore --self-contained false -p:PublishProfile=Windows -o artifacts/windows
+dotnet publish src/LemmaPlusPlus.Desktop -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false -p:DebugType=none -p:NuGetLockFilePath=obj/standalone.lock.json -o artifacts/standalone/win-x64
+dotnet publish src/LemmaPlusPlus.Desktop -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:PublishTrimmed=false -p:DebugType=none -p:NuGetLockFilePath=obj/standalone.lock.json -o artifacts/standalone/linux-x64
 ```
 
-For Linux x64, create a framework-dependent folder and run the DLL on a Linux desktop with .NET 10 installed. The Linux package has been assembled on Windows. A native Linux run is still pending.
-
-```sh
-dotnet clean src/LemmaPlusPlus.Desktop -c Release
-dotnet publish src/LemmaPlusPlus.Desktop -c Release --no-restore --self-contained false -p:PublishProfile=LinuxX64 -p:UseAppHost=false -o artifacts/linux-x64
-dotnet artifacts/linux-x64/LemmaPlusPlus.Desktop.dll samples/right-triangle.lemma
-```
+For distribution, rename `LemmaPlusPlus.Desktop.exe` to `Lemma++.exe` on Windows or `LemmaPlusPlus.Desktop` to `Lemma++` on Linux. Package the executable alongside `licenses/LICENSE.txt` and `licenses/THIRD-PARTY-NOTICES.txt`. Exclude debug symbols. Preserve mode `755` for the Linux executable in the tarball.
 
 ## Watch for changes
 

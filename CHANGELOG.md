@@ -1,8 +1,10 @@
 # Release notes
 
-## Lemma 0.5.0 - Beta
+## Lemma++ 0.5.0 Beta
 
-Tag `v0.5.0-beta` · Windows x64 and Linux x64 · .NET 10 runtime required
+Tag [`v0.5.0-beta`](https://github.com/Etheroll44/LemmaPP/releases/tag/v0.5.0-beta) · Windows x64 and Linux x64 (experimental)
+
+**Standalone packages** now include .NET 10. Extract the Windows ZIP and open `Lemma++.exe`, or extract the Linux tarball and run `./Lemma++`. See [Download and run](README.md#download-and-run) for the archive names and Linux commands.
 
 This beta brings the existing drawing, geometry, formula and export tools together in one release. It keeps the same [drawing formats](docs/FILES.md) and local data folders.
 
